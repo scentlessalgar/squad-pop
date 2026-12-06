@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Squad Pop</title>
+<meta name="description" content="A cartoon turn-based squad tactics game: 3 units per side on a 6 × 10 map with walls, doors and fog of war, versus an AI opponent.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-0.5 0 25 24%22%3E%3Cpath d=%22M5.2 19.5L19.6 2.6%22 stroke=%22%231f232b%22 stroke-width=%222.4%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M6.4 17.6L18.9 3.2%22 stroke=%22%238d96a3%22 stroke-width=%22.7%22 stroke-linecap=%22round%22/%3E%3Crect x=%228.1%22 y=%2216%22 width=%223.4%22 height=%224.6%22 rx=%221.5%22 fill=%22%234F8FFF%22 stroke=%22%231b1f2a%22 stroke-width=%221.1%22 stroke-linejoin=%22round%22/%3E%3Crect x=%2212.5%22 y=%2216%22 width=%223.4%22 height=%224.6%22 rx=%221.5%22 fill=%22%234F8FFF%22 stroke=%22%231b1f2a%22 stroke-width=%221.1%22 stroke-linejoin=%22round%22/%3E%3Crect x=%227.3%22 y=%2219.3%22 width=%224.6%22 height=%222.7%22 rx=%221.2%22 fill=%22%232b303b%22 stroke=%22%231b1f2a%22 stroke-width=%221.1%22 stroke-linejoin=%22round%22/%3E%3Crect x=%2212.1%22 y=%2219.3%22 width=%224.6%22 height=%222.7%22 rx=%221.2%22 fill=%22%232b303b%22 stroke=%22%231b1f2a%22 stroke-width=%221.1%22 stroke-linejoin=%22round%22/%3E%3Crect x=%226%22 y=%2210%22 width=%2212%22 height=%228.4%22 rx=%223.8%22 fill=%22%234F8FFF%22 stroke=%22%231b1f2a%22 stroke-width=%221.1%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M7 15.6h10v.4a2.6 2.6 0 01-2.6 2.2H9.6A2.6 2.6 0 017 16z%22 fill=%22%23000%22 opacity=%22.16%22/%3E%3Cpath d=%22M6.3 13.4h11.4%22 stroke=%22%231b1f2a%22 stroke-width=%221.7%22/%3E%3Crect x=%2211%22 y=%2212.6%22 width=%222%22 height=%221.7%22 rx=%22.4%22 fill=%22%23c9a23a%22 stroke=%22%231b1f2a%22 stroke-width=%22.6%22/%3E%3Ccircle cx=%2212%22 cy=%226.7%22 r=%225.1%22 fill=%22%234F8FFF%22 stroke=%22%231b1f2a%22 stroke-width=%221.1%22 stroke-linejoin=%22round%22/%3E%3Crect x=%227.4%22 y=%225.9%22 width=%229.2%22 height=%222.9%22 rx=%221.45%22 fill=%22%23f3c7a0%22 stroke=%22%231b1f2a%22 stroke-width=%22.9%22/%3E%3Cpath d=%22M9.2 7.2l1.9.4M14.8 7.2l-1.9.4%22 stroke=%22%231b1f2a%22 stroke-width=%22.9%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2210.3%22 cy=%227.6%22 r=%22.7%22 fill=%22%231b1f2a%22/%3E%3Ccircle cx=%2213.7%22 cy=%227.6%22 r=%22.7%22 fill=%22%231b1f2a%22/%3E%3Cpath d=%22M16.6 4.9l3.2-1.5M16.8 6l3.4.1%22 stroke=%22%234F8FFF%22 stroke-width=%221.5%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M16.6 4.9l3.2-1.5M16.8 6l3.4.1%22 stroke=%22%231b1f2a%22 stroke-width=%22.5%22 stroke-linecap=%22round%22 opacity=%22.6%22/%3E%3Ccircle cx=%227.2%22 cy=%2214.6%22 r=%221.55%22 fill=%22%23f3c7a0%22 stroke=%22%231b1f2a%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%2216.8%22 cy=%2214.6%22 r=%221.55%22 fill=%22%23f3c7a0%22 stroke=%22%231b1f2a%22 stroke-width=%22.8%22/%3E%3C/svg%3E">
-<meta name="description" content="A cartoon turn-based squad tactics game: 4 units per side on an 8x8 map with walls, doors and fog of war, versus an AI opponent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <style>
@@ -200,7 +200,7 @@
 
   /* ---- camera: zoom + pan the board inside a fixed window ---- */
   .board-area{ position:relative; overflow:hidden; border-radius:2px; touch-action:none; }
-  .board-camera{ transform-origin:0 0; will-change:transform; }
+  .board-camera{ transform-origin:0 0; will-change:transform; width:100%; height:100%; }
   .board-camera.smooth{ transition:transform .35s ease; }
   .zoom-controls{ display:flex; justify-content:flex-end; align-items:center; gap:6px; margin-top:8px; }
   .zoom-controls::before{ content:"Zoom"; margin-right:auto; font-family:var(--font-mono); font-size:11px; color:var(--text-faint); }
@@ -250,12 +250,11 @@
   .board{
     position:relative;
     display:grid;
-    grid-template-columns: repeat(7, 1fr 13px) 1fr;
-    grid-template-rows: repeat(7, 1fr 13px) 1fr;
+    grid-template-columns: repeat(5, 1fr 13px) 1fr;
+    grid-template-rows: repeat(9, 1fr 13px) 1fr;
     gap:0;
     background:var(--grid-line);
-    aspect-ratio:1;
-    width:100%;
+    width:100%; height:100%;
     border-radius:2px;
     overflow:hidden;
   }
@@ -570,100 +569,187 @@
   .start-dev input{ accent-color:var(--accent); width:16px; height:16px; cursor:pointer; }
   .start-dev-note{ font-family:var(--font-mono); font-size:10.5px; color:var(--text-faint); margin:4px 0 0; }
   .overlay-card p{ font-family:var(--font-mono); font-size:12.5px; color:var(--text-dim); margin:0 0 20px; }
+
+  /* ===== full-screen game layout (Dec 2026) ===== */
+  /* doors stand out from walls: dark outline, light inner edge, brass handle at the free end */
+  .door-leaf{ box-shadow:0 0 0 1px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.45); }
+  .door-leaf::after{ content:""; position:absolute; width:5px; height:5px; border-radius:50%; background:#d4a93a; box-shadow:0 0 0 1px rgba(0,0,0,.6); }
+  .vedge .door-leaf::after{ left:50%; bottom:12%; transform:translateX(-50%); }
+  .hedge .door-leaf::after{ top:50%; right:12%; transform:translateY(-50%); }
+  /* clear ring round your selected unit */
+  .unit.selected::before{ content:""; position:absolute; left:50%; top:52%; width:120%; aspect-ratio:1; transform:translate(-50%,-50%);
+    border:3px solid var(--accent); border-radius:50%; box-shadow:0 0 0 2px rgba(10,14,20,.55), 0 0 12px rgba(231,193,104,.9);
+    animation:selPulse 1.1s ease-in-out infinite alternate; pointer-events:none; }
+  @keyframes selPulse{ from{ opacity:.7; } to{ opacity:1; } }
+  @media (prefers-reduced-motion: reduce){ .unit.selected::before{ animation:none; } }
+  /* grid references around the board (A–H along the bottom, 1–12 up the side); they zoom/pan with it */
+  .board-camera{ display:grid; grid-template-columns:var(--lab,16px) 1fr; grid-template-rows:1fr var(--lab,16px); background:var(--panel-2); }
+  .rank-labels{ display:grid; grid-template-rows:repeat(9, 1fr 13px) 1fr; }
+  .file-labels{ display:grid; grid-template-columns:repeat(5, 1fr 13px) 1fr; }
+  .rank-labels span, .file-labels span{ display:flex; align-items:center; justify-content:center;
+    font:600 10px/1 var(--font-mono); color:var(--text-dim); user-select:none; }
+  .rank-labels span{ padding-right:2px; }
+  .unit.acting::before{ content:""; position:absolute; left:50%; top:52%; width:118%; aspect-ratio:1; transform:translate(-50%,-50%);
+    border:3px solid var(--hostile); border-radius:50%; box-shadow:0 0 10px rgba(255,92,77,.8); animation:actPulse .8s ease-in-out infinite alternate; pointer-events:none; }
+  @keyframes actPulse{ from{ opacity:.45; } to{ opacity:1; } }
+  @media (prefers-reduced-motion: reduce){ .unit.acting::before{ animation:none; } }
+  [hidden]{ display:none !important; }
+  html, body{ height:100%; }
+  body{ padding:0; overflow:hidden; overscroll-behavior:none; }
+  .game{ position:fixed; inset:0; height:100vh; height:100dvh; display:flex; flex-direction:column;
+    padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px); }
+
+  .topbar{ flex:0 0 auto; display:flex; align-items:center; gap:10px; padding:8px 10px;
+    background:var(--panel); border-bottom:1px solid rgba(255,255,255,.18); }
+  .topbar .burger{ position:relative; flex:0 0 44px; height:44px; }
+  .badge{ position:absolute; top:-5px; right:-5px; min-width:19px; height:19px; padding:0 5px; border-radius:10px;
+    background:var(--hostile); color:#fff; font:700 11px/19px var(--font-body); text-align:center; box-shadow:0 0 0 2px var(--panel); }
+  .tb-status{ flex:1; min-width:0; }
+  .tb-turn{ display:flex; align-items:center; gap:7px; font-family:var(--font-display); font-weight:700; font-size:19px;
+    letter-spacing:.05em; text-transform:uppercase; line-height:1.1; white-space:nowrap; }
+  .tb-status.friendly .tb-turn{ color:#bcd4ff; }
+  .tb-status.hostile .tb-turn{ color:#ffb3a9; }
+  .tb-status.hostile .turn-dot{ background:var(--hostile); animation:dotPulse .9s ease-in-out infinite alternate; }
+  .tb-status.over .turn-dot{ background:var(--text-faint); }
+  .tb-sub{ font-family:var(--font-mono); font-size:11px; color:var(--text-dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .topbar button.end-turn{ width:auto; flex:0 0 auto; padding:0 14px; height:44px; font-size:15px; letter-spacing:.08em; }
+
+  .stage{ position:relative; flex:1 1 auto; min-height:0; display:flex; align-items:flex-start; justify-content:center; padding:6px; }
+  .stage .board-area{ flex:0 0 auto; border-radius:4px; }
+  .stage .board{ border-radius:0; }
+
+  .toasts{ position:absolute; left:50%; transform:translateX(-50%); width:calc(100% - 20px); top:58px; z-index:15; display:flex; flex-direction:column; align-items:center; gap:6px; pointer-events:none; }
+  .stage.roomy .toasts{ top:auto; bottom:10px; }
+  .toast{ max-width:min(440px, 100%); width:fit-content; box-sizing:border-box; overflow-wrap:anywhere; padding:8px 12px; border-radius:8px; background:rgba(11,15,23,.94);
+    border:1px solid #3a4658; border-left:4px solid var(--text-dim); color:var(--text); font:500 13px/1.35 var(--font-body);
+    box-shadow:0 6px 18px rgba(0,0,0,.5); animation:toastIn .2s ease-out; }
+  .toast.enemy{ border-left-color:var(--hostile); }
+  .toast.hit{ border-left-color:var(--warn); }
+  .toast.you{ border-left-color:var(--friendly); }
+  .toast.info{ border-left-color:var(--accent); }
+  .toast.out{ opacity:0; transform:translateY(6px); transition:opacity .3s, transform .3s; }
+  @keyframes toastIn{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
+
+  /* bottom unit panel (replaces the action bar) */
+  .unit-panel{ flex:0 0 auto; height:calc(124px + env(safe-area-inset-bottom,0px)); box-sizing:border-box; padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));
+    background:var(--panel); border-top:1px solid rgba(255,255,255,.18); display:flex; flex-direction:column; justify-content:center; gap:8px; }
+  .unit-panel > *{ width:100%; max-width:640px; margin:0 auto; }
+  .up-head{ display:flex; align-items:center; gap:8px; }
+  .up-head .ab-fig{ width:30px; height:40px; }
+  .up-name{ min-width:0; flex:1; }
+  .up-name b{ display:block; font-family:var(--font-display); font-size:17px; line-height:1.1; }
+  .up-name small{ font-family:var(--font-mono); font-size:11px; color:var(--text-dim); }
+  .up-hp{ display:flex; align-items:center; gap:6px; flex:0 0 108px; font-family:var(--font-mono); font-size:11px; color:var(--text-dim); }
+  .up-hp .bar{ flex:1; height:7px; border-radius:4px; background:rgba(255,255,255,.1); overflow:hidden; }
+  .up-hp .bar i{ display:block; height:100%; background:var(--good); }
+  .up-hp .bar i.mid{ background:var(--warn); } .up-hp .bar i.low{ background:var(--danger); }
+  .up-chips{ display:flex; gap:6px; }
+  .up-chips .chip{ flex:1 1 0; min-width:0; justify-content:center; height:50px; }
+  .up-chips .chip.ability{ flex-grow:1.6; }
+  .chip .ab-name{ font-family:var(--font-display); font-size:14px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .chip .ab-col{ display:flex; flex-direction:column; align-items:flex-start; line-height:1.1; min-width:0; }
+  .chip.end.done-btn{ flex:0 0 auto; height:40px; padding:0 12px; gap:6px; color:var(--text); font-size:15px; }
+  .unit-panel .chip .tip{ top:auto; bottom:calc(100% + 8px); }
+  .unit-panel .chip.speed .tip{ left:0; transform:none; }
+  .up-title{ font-family:var(--font-display); font-size:14px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--text-dim); text-align:center; }
+  .up-title.hostile{ color:#ffb3a9; }
+  .up-squad{ display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:6px; }
+  .sq-btn{ display:flex; flex-direction:column; align-items:center; gap:3px; padding:6px 4px; border-radius:8px; cursor:pointer;
+    background:var(--panel-2); border:1px solid rgba(255,255,255,.25); color:var(--text); font-family:var(--font-display); font-size:13px; font-weight:700; }
+  .sq-btn .ab-fig{ width:26px; height:32px; }
+  .sq-btn .sq-hp{ width:80%; height:4px; border-radius:2px; background:rgba(255,255,255,.12); overflow:hidden; }
+  .sq-btn .sq-hp i{ display:block; height:100%; background:var(--good); }
+  .sq-btn .sq-hp i.mid{ background:var(--warn); } .sq-btn .sq-hp i.low{ background:var(--danger); }
+  .sq-btn.ready{ border-color:var(--accent); }
+  .sq-btn.done{ opacity:.5; cursor:default; }
+  .sq-btn.down{ opacity:.3; cursor:default; }
+  .sq-btn:disabled{ cursor:default; }
+  .sq-btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  .unit-panel button.end-round{ height:50px; width:100%; }
+  .up-desc{ display:none; font-size:12.5px; line-height:1.4; color:var(--text-dim); }
+  .up-desc b{ color:#d9c6ff; font-weight:600; }
+  .unit-panel.tall{ gap:10px; }
+  .unit-panel.tall .up-desc{ display:block; }
+  .unit-panel.tall .up-chips .chip{ height:60px; font-size:17px; }
+  .unit-panel.tall .up-head .ab-fig{ width:36px; height:48px; }
+  .unit-panel.tall .up-name b{ font-size:19px; }
+  .unit-panel.tall .sq-btn{ padding:10px 4px; font-size:14px; gap:5px; }
+  .unit-panel.tall .sq-btn .ab-fig{ width:38px; height:48px; }
+  .unit-panel.tall .up-title{ font-size:15px; }
+  .unit-panel.tall button.end-round{ height:60px; font-size:19px; }
+
+  /* menu sheet */
+  .sheet-backdrop{ position:fixed; inset:0; z-index:55; background:rgba(6,9,14,.6); }
+  .sheet-backdrop[hidden]{ display:none; }
+  .sheet{ position:absolute; top:0; bottom:0; left:0; width:min(420px, 92vw); display:flex; flex-direction:column;
+    background:var(--panel); border-right:1px solid rgba(255,255,255,.2); box-shadow:8px 0 30px rgba(0,0,0,.5);
+    padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px); animation:sheetIn .2s ease-out; }
+  @keyframes sheetIn{ from{ transform:translateX(-30px); opacity:0; } to{ transform:none; opacity:1; } }
+  .sheet-head{ display:flex; align-items:flex-start; justify-content:space-between; padding:14px 16px 10px; }
+  .sheet-head h2{ margin:0; font-family:var(--font-display); font-size:24px; letter-spacing:.05em; color:var(--text); }
+  .sheet-head h2 span{ color:var(--accent); }
+  .sheet-head p{ margin:2px 0 0; font-family:var(--font-mono); font-size:11.5px; color:var(--text-dim); }
+  .sheet-x{ width:40px; height:40px; border-radius:8px; border:1px solid rgba(255,255,255,.25); background:var(--panel-2); color:var(--text); font-size:24px; line-height:1; cursor:pointer; }
+  .tabs{ display:flex; gap:4px; padding:0 12px; border-bottom:1px solid rgba(255,255,255,.15); }
+  .tab{ flex:1; padding:10px 4px; background:none; border:none; border-bottom:3px solid transparent; color:var(--text-dim); cursor:pointer;
+    font-family:var(--font-display); font-size:15px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; }
+  .tab[aria-selected="true"]{ color:var(--text); border-bottom-color:var(--accent); }
+  .tab-badge{ display:inline-block; min-width:17px; padding:0 4px; border-radius:9px; background:var(--hostile); color:#fff; font:700 10.5px/17px var(--font-body); }
+  .sheet-body{ flex:1; min-height:0; overflow-y:auto; padding:12px 16px; }
+  .pane h3{ margin:4px 0 8px; font-family:var(--font-display); font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-dim); }
+  .pane h3 + .roster{ margin-bottom:16px; }
+  .sheet .log{ max-height:none; flex-direction:column; font-size:12.5px; }
+  .sheet .log-entry{ padding:6px 0; border-bottom:1px solid rgba(255,255,255,.06); }
+  .sheet .legend{ flex-direction:column; gap:12px; font-size:13px; }
+  .sheet .legend i{ width:14px; height:14px; }
+  .pane[data-pane="more"]{ display:flex; flex-direction:column; gap:10px; }
+  .pane[hidden]{ display:none !important; }
+  .sheet .dev-toggle{ justify-content:flex-start; font-size:13px; margin-top:6px; }
+  .sheet .dev-theme{ justify-content:flex-start; font-size:13px; }
+  .pane-note{ margin:-4px 0 0; font-family:var(--font-mono); font-size:11px; color:var(--text-faint); }
+  .sheet .home-link{ font-size:13px; margin-top:8px; }
+  .sheet-foot{ display:flex; gap:8px; padding:12px 16px 14px; border-top:1px solid rgba(255,255,255,.15); }
+  .sheet-foot button.act{ font-size:16px; padding:10px; }
+  .sheet-foot button.act small{ display:block; font-family:var(--font-mono); font-size:10px; font-weight:400; opacity:.75; margin-top:2px; letter-spacing:0; }
+  @media (max-width:400px){ .up-hp{ flex-basis:84px; } .chip .ab-name{ font-size:13px; } .topbar button.end-turn{ padding:0 10px; font-size:14px; } }
 </style>
 </head>
 <body>
 
 
-<div class="app">
-  <header class="hud">
-    <div>
-      <a class="home-link" id="homeLink" href="/" hidden>&larr; All projects</a>
-      <h1 class="hud-title">SQUAD <span>POP</span></h1>
-      <p class="hud-sub">8×8 · WALLS &amp; DOORS ON THE GRIDLINES · KING-RANGE SIGHT</p>
+<div class="game" id="game">
+  <header class="topbar">
+    <button class="burger" id="btnBurger" type="button" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="badge" id="menuBadge" hidden>0</span></button>
+    <div class="tb-status friendly" id="turnCard">
+      <div class="tb-turn"><span class="turn-dot"></span><span id="turnState">Your turn</span></div>
+      <div class="tb-sub">Round <span id="roundNum">1</span> · <span id="themeTag"></span></div>
     </div>
-    <div class="hud-status">
-      <div class="round">ROUND <span id="roundNum">1</span></div>
-      <div class="turn-tag friendly" id="turnTag">BLUE SQUAD ACTIVE</div>
-      <div class="theme-tag" id="themeTag"></div>
-      <div><button class="help-btn" id="btnHelp" type="button">How to play</button></div>
-      <label class="dev-toggle"><input type="checkbox" id="devModeToggle"> Developer mode</label>
-      <div class="dev-theme" id="devThemeRow" hidden>
-        <label for="devTheme">New map:</label>
-        <select id="devTheme">
-          <option value="">Choose theme…</option>
-          <option value="castle">Mansion</option>
-          <option value="mall">Shopping Centre</option>
-          <option value="forest">Forest</option>
-          <option value="random">Random</option>
-        </select>
-      </div>
-    </div>
+    <button class="end-turn" id="btnEndSquad" type="button">End turn</button>
   </header>
 
-  <div class="layout">
-    <div class="board-wrap">
-      <div class="bar-row">
-        <button class="burger" id="btnBurger" type="button" aria-label="Game menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
-        <div class="action-bar" id="actionBar"></div>
+  <main class="stage" id="stage">
+    <div class="board-area" id="boardArea">
+      <div class="opp-banner" id="oppBanner" hidden>Opponent's turn</div>
+      <div class="board-camera" id="boardCamera">
+        <div class="rank-labels" id="rankLabels" aria-hidden="true"></div>
+        <div class="board" id="board"></div>
+        <div class="label-corner" aria-hidden="true"></div>
+        <div class="file-labels" id="fileLabels" aria-hidden="true"></div>
       </div>
-      <div class="board-area" id="boardArea">
-        <div class="opp-banner" id="oppBanner" hidden>Opponent's turn</div>
-        <div class="board-camera" id="boardCamera"><div class="board" id="board"></div></div>
-        <div class="tap-hint" id="tapHint" hidden>Tap again to confirm</div>
-      </div>
-      <div class="zoom-controls" aria-label="Zoom">
-          <button class="zoom-btn" id="zoomIn" aria-label="Zoom in" title="Zoom in">+</button>
-          <button class="zoom-btn" id="zoomOut" aria-label="Zoom out" title="Zoom out">&minus;</button>
-          <button class="zoom-btn" id="zoomFit" aria-label="Show whole board" title="Show whole board"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        </div>
-
+      <div class="tap-hint" id="tapHint" hidden>Tap again to confirm</div>
     </div>
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+  </main>
 
-    <div class="panel">
-      <div class="card turn-card friendly" id="turnCard">
-        <div class="turn-state"><span class="turn-dot"></span><span id="turnState">Your turn</span></div>
-        <div class="turn-sub" id="turnSub"></div>
-        <button class="end-turn" id="btnEndSquad">End Turn</button>
-      </div>
-      <div class="card">
-        <h3>Blue Squad</h3>
-        <div class="roster" id="rosterFriendly"></div>
-      </div>
-      <div class="card">
-        <h3>Red Squad</h3>
-        <div class="roster" id="rosterHostile"></div>
-      </div>
-      <div class="card" id="detailCard">
-        <h3>Selected Unit</h3>
-        <div id="detailBody"><p class="detail-empty">Select a Blue unit on the map. Click any gold-ringed square to move there by the shortest route (hover to preview), a green-ringed door to open it, a gold-ringed door to close it, or a red-ringed enemy to attack (free, some units get more than one shot). Opening or closing a door is free. Each unit also has a special ability, shown here once you select it.</p></div>
-      </div>
-      <div class="card">
-        <h3>Comms Log</h3>
-        <div class="log" id="log"></div>
-      </div>
-      <div class="card">
-        <h3>Key</h3>
-        <div class="legend">
-          <span><i style="background:var(--wall)"></i> Wall (blocks move + sight)</span>
-          <span><i style="background:var(--door-dark);border:1px solid var(--door)"></i> Locked door</span>
-          <span><i style="background:transparent;border:2px solid var(--good)"></i> Door you can open</span>
-          <span><i style="background:transparent;border:2px solid var(--accent)"></i> Move step / door you can close</span>
-          <span><i style="background:transparent;border:2px solid var(--danger)"></i> In attack range</span>
-          <span><i style="background:transparent;border:2px solid #b98cff"></i> Ability target</span>
-          <span><i style="background:var(--friendly)"></i> Blue (you)</span>
-          <span><i style="background:var(--hostile)"></i> Red (AI)</span>
-        </div>
-      </div>
-    </div>
-  </div>
+  <footer class="unit-panel" id="actionBar"></footer>
+  <div id="safeProbe" style="position:fixed;left:0;bottom:0;width:0;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none"></div>
 </div>
 
 <div class="overlay start-overlay" id="startOverlay">
   <div class="overlay-card start-card" role="dialog" aria-labelledby="startTitle">
     <div class="start-figs" id="startFigs"></div>
     <h1 class="start-title" id="startTitle">SQUAD <span>POP</span></h1>
-    <p class="start-tag">Turn-based squad tactics. Four units, walls, doors and fog of war.</p>
+    <p class="start-tag">Turn-based squad tactics. Three units, walls, doors and fog of war.</p>
     <span class="start-label" id="themeLabel">Choose a map</span>
     <div class="theme-pick" role="radiogroup" aria-labelledby="themeLabel">
       <button class="theme-opt" role="radio" aria-checked="true" data-theme="random"><span class="theme-sw" style="background:conic-gradient(#a31d31 0 33%, #e4e7ec 0 66%, #5d8a43 0)"></span>Random</button>
@@ -675,21 +761,67 @@
       <button class="start-go" id="btnStart">Start game</button>
       <button class="act full" id="btnStartHelp">How to play</button>
     </div>
-    <label class="start-dev"><input type="checkbox" id="startDevToggle"> Developer mode</label>
+    <label class="start-dev"><input type="checkbox" id="startSoundToggle" checked> Sound effects</label>
+    <label class="start-dev" style="margin-top:6px"><input type="checkbox" id="startDevToggle"> Developer mode</label>
     <p class="start-dev-note">Shows all units through the fog, grid coordinates and a map picker.</p>
+    <label class="start-dev" id="startSapperRow" hidden><input type="checkbox" id="startSapperToggle"> Add the Sapper (4 units a side)</label>
   </div>
 </div>
 
-<div class="overlay" id="gameMenu" hidden>
-  <div class="overlay-card menu-card" role="dialog" aria-labelledby="menuTitle">
-    <h2 id="menuTitle">Game menu</h2>
-    <p id="menuSub">Round 1 · Mansion</p>
-    <div class="menu-btns">
-      <button class="act primary full" id="menuRestart">Restart<small>New map, same theme</small></button>
-      <button class="act danger full" id="menuQuit">Quit<small>Back to the start page</small></button>
-      <button class="act full" id="menuCancel">Cancel<small>Carry on playing</small></button>
+<div class="sheet-backdrop" id="gameMenu" hidden>
+  <aside class="sheet" role="dialog" aria-labelledby="menuTitle">
+    <div class="sheet-head">
+      <div><h2 id="menuTitle">SQUAD <span>POP</span></h2><p id="menuSub">Round 1 · Mansion</p></div>
+      <button class="sheet-x" id="menuCancel" type="button" aria-label="Close menu">&times;</button>
     </div>
-  </div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="log" aria-selected="true">Log <span class="tab-badge" id="logBadge" hidden></span></button>
+      <button class="tab" role="tab" data-tab="squads" aria-selected="false">Squads</button>
+      <button class="tab" role="tab" data-tab="key" aria-selected="false">Key</button>
+      <button class="tab" role="tab" data-tab="more" aria-selected="false">More</button>
+    </div>
+    <div class="sheet-body">
+      <section class="pane" data-pane="log"><div class="log" id="log"></div></section>
+      <section class="pane" data-pane="squads" hidden>
+        <h3>Blue Squad (you)</h3><div class="roster" id="rosterFriendly"></div>
+        <h3>Red Squad</h3><div class="roster" id="rosterHostile"></div>
+      </section>
+      <section class="pane" data-pane="key" hidden>
+        <div class="legend">
+          <span><i style="background:var(--wall)"></i> Wall: blocks movement and sight</span>
+          <span><i style="background:var(--door-dark);border:1px solid var(--door)"></i> Door (free to open or close)</span>
+          <span><i style="background:transparent;border:2px solid var(--good)"></i> Door you can open</span>
+          <span><i style="background:transparent;border:2px solid var(--accent)"></i> Square you can move to / door you can close</span>
+          <span><i style="background:transparent;border:2px solid var(--danger)"></i> Enemy in attack range</span>
+          <span><i style="background:transparent;border:2px solid #b98cff"></i> Ability target</span>
+          <span><i style="background:var(--friendly)"></i> Blue Squad (you)</span>
+          <span><i style="background:var(--hostile)"></i> Red Squad (computer)</span>
+        </div>
+      </section>
+      <section class="pane" data-pane="more" hidden>
+        <button class="act full" id="btnHelp" type="button">How to play</button>
+        <label class="dev-toggle"><input type="checkbox" id="soundToggle" checked> Sound effects</label>
+        <label class="dev-toggle"><input type="checkbox" id="devModeToggle"> Developer mode</label>
+        <p class="pane-note">Shows all units through the fog, grid coordinates and a map picker.</p>
+        <label class="dev-toggle" id="sapperRow" hidden><input type="checkbox" id="sapperToggle"> Add the Sapper (4 units a side, starts a new game)</label>
+        <div class="dev-theme" id="devThemeRow" hidden>
+          <label for="devTheme">New map:</label>
+          <select id="devTheme">
+            <option value="">Choose theme…</option>
+            <option value="castle">Mansion</option>
+            <option value="mall">Shopping Centre</option>
+            <option value="forest">Forest</option>
+            <option value="random">Random</option>
+          </select>
+        </div>
+        <a class="home-link" id="homeLink" href="/" hidden>&larr; All projects</a>
+      </section>
+    </div>
+    <div class="sheet-foot">
+      <button class="act primary" id="menuRestart" type="button">Restart<small>New map, same theme</small></button>
+      <button class="act danger" id="menuQuit" type="button">Quit<small>Back to the start page</small></button>
+    </div>
+  </aside>
 </div>
 
 <div class="overlay" id="rulesOverlay" hidden>
@@ -698,25 +830,26 @@
     <p class="rules-lead">You command Blue Squad. Wipe out Red Squad before they wipe out you.</p>
     <h4>Your turn</h4>
     <ul>
-      <li><b>Tap a blue unit</b> to select it. The bar above the board shows its Speed, attacks and ability.</li>
+      <li><b>Tap a blue unit</b> to select it. The panel at the bottom shows its Speed, attacks and ability.</li>
       <li><b>Move:</b> tap any gold square. The unit walks the shortest route there, opening doors on the way.</li>
       <li><b>Attack:</b> tap an enemy with a red glow. Shots go in straight or diagonal lines only, and need a clear view.</li>
       <li><b>Ability:</b> tap the purple chip, then a purple target. After use it recharges for 2 turns.</li>
-      <li>Tap the tick to end that unit's turn. When all units are done, press <b>End Round</b> and Red takes its turn.</li>
+      <li>Tap <b>Done</b> to end that unit's turn. When all units are done, press <b>End Round</b> and Red takes its turn.</li>
     </ul>
     <h4>The map</h4>
     <ul>
       <li>Walls and doors sit on the lines between squares. Opening or closing a door is free.</li>
+      <li>The ☰ menu has the comms log (what just happened), both squads' health, the map key and Restart / Quit.</li>
       <li><b>Fog of war:</b> you only see enemies one of your units has a clear line to. Round a corner, anything could be waiting.</li>
       <li><b>Round 1 is deployment:</b> move into position. Attacks and abilities unlock in round 2.</li>
     </ul>
     <h4>Your squad</h4>
-    <p class="rules-lead" style="text-align:left;margin:0 0 8px;font-size:12.5px;color:var(--text-dim)">Speed = squares per turn. Range = how far it can shoot. Shots = attacks per turn. Red Squad has the same four units.</p>
+    <p class="rules-lead" style="text-align:left;margin:0 0 8px;font-size:12.5px;color:var(--text-dim)">Speed = squares per turn. Range = how far it can shoot. Shots = attacks per turn. Red Squad has the same three units.</p>
     <div class="rules-table-wrap"><table class="rules-table" id="rulesUnits"></table></div>
     <h4>On a phone</h4>
     <ul>
       <li>Tap once to preview a move or shot, tap again to confirm.</li>
-      <li>Pinch or use the + / − buttons to zoom, drag to look around.</li>
+      <li>Pinch to zoom in and out, drag to look around.</li>
     </ul>
     <button class="act primary full rules-go" id="btnRulesClose">Got it</button>
   </div>
@@ -734,7 +867,89 @@
 <script>
 (function(){
   "use strict";
-  var GRID = 8;
+
+  // ---------- sound effects (made in code with the Web Audio API: no audio files) ----------
+  var Sound = (function(){
+    var ctx = null, master = null, noiseBuf = null, enabled = true;
+    try { enabled = localStorage.getItem('squadpop-sound') !== 'off'; } catch(e){}
+    function unlock(){                       // browsers only allow audio after a tap/click
+      if (!ctx){
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        try { ctx = new AC(); } catch(e){ return; }
+        var comp = ctx.createDynamicsCompressor();
+        master = ctx.createGain(); master.gain.value = 0.55;
+        master.connect(comp); comp.connect(ctx.destination);
+        noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+        var d = noiseBuf.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random()*2 - 1;
+      }
+      if (ctx.state === 'suspended') ctx.resume();
+    }
+    function env(g, t, peak, a, dur){
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(peak, t + a);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    }
+    // filtered noise burst: o = { at, dur, type, f, f2, q, g, a }
+    function noise(o){
+      var t = ctx.currentTime + (o.at || 0), src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      src.buffer = noiseBuf; src.loop = true;
+      f.type = o.type || 'lowpass'; f.Q.value = o.q || 1;
+      f.frequency.setValueAtTime(o.f, t);
+      if (o.f2) f.frequency.exponentialRampToValueAtTime(o.f2, t + o.dur);
+      env(g, t, o.g || .3, o.a || .005, o.dur);
+      src.connect(f); f.connect(g); g.connect(master);
+      src.start(t, Math.random()); src.stop(t + o.dur + .05);
+    }
+    // pitched tone: o = { at, dur, type, f, f2, g, a }
+    function tone(o){
+      var t = ctx.currentTime + (o.at || 0), osc = ctx.createOscillator(), g = ctx.createGain();
+      osc.type = o.type || 'sine';
+      osc.frequency.setValueAtTime(o.f, t);
+      if (o.f2) osc.frequency.exponentialRampToValueAtTime(o.f2, t + o.dur);
+      env(g, t, o.g || .2, o.a || .005, o.dur);
+      osc.connect(g); g.connect(master);
+      osc.start(t); osc.stop(t + o.dur + .05);
+    }
+    function vary(x){ return x * (0.9 + Math.random()*0.2); }
+    var LIB = {
+      step: function(){ noise({ dur:.07, f:vary(900), f2:250, g:.22 }); tone({ dur:.06, f:vary(95), f2:55, g:.18 }); },
+      doorOpen: function(){ tone({ dur:.38, type:'triangle', f:vary(210), f2:330, g:.05, a:.04 }); noise({ dur:.34, type:'bandpass', f:1300, f2:900, q:9, g:.09, a:.04 }); },
+      doorClose: function(){ tone({ dur:.16, f:130, f2:48, g:.45 }); noise({ dur:.12, f:700, f2:200, g:.3 }); },
+      slash: function(){ noise({ dur:.2, type:'bandpass', f:1800, f2:6500, q:2, g:.35, a:.02 }); tone({ at:.04, dur:.1, type:'triangle', f:2200, f2:1600, g:.04 }); },
+      mg: function(){ for (var i = 0; i < 3; i++){ noise({ at:i*.075, dur:.065, type:'bandpass', f:1600, f2:400, q:1, g:.5 }); tone({ at:i*.075, dur:.05, f:160, f2:60, g:.28 }); } },
+      sniper: function(){ noise({ dur:.05, type:'highpass', f:2500, g:.75 }); tone({ dur:.32, f:130, f2:38, g:.42 }); noise({ at:.12, dur:.45, f:800, f2:200, g:.1, a:.03 }); },
+      shotgun: function(){ noise({ dur:.38, f:3200, f2:180, g:.9 }); tone({ dur:.32, f:95, f2:34, g:.6 });
+        noise({ at:.48, dur:.03, type:'bandpass', f:3000, q:10, g:.25 }); noise({ at:.58, dur:.03, type:'bandpass', f:2400, q:10, g:.25 }); },
+      hit: function(){ noise({ at:.08, dur:.1, f:500, f2:150, g:.38 }); },
+      down: function(){ noise({ at:.08, dur:.12, f:500, f2:150, g:.4 }); tone({ at:.12, dur:.55, type:'triangle', f:240, f2:70, g:.22, a:.02 }); },
+      grenade: function(){ noise({ dur:.32, type:'bandpass', f:400, f2:1300, q:1.5, g:.14, a:.1 });
+        noise({ at:.45, dur:1.3, f:1400, f2:70, g:1, a:.01 }); tone({ at:.45, dur:1, f:72, f2:28, g:.8 }); },
+      drone: function(){ var o = { dur:1.5, type:'sawtooth', g:.05, a:.25 }; tone(Object.assign({ f:175, f2:205 }, o)); tone(Object.assign({ f:178, f2:208 }, o)); noise({ dur:1.5, type:'bandpass', f:2500, q:3, g:.04, a:.25 }); },
+      teleport: function(){ tone({ dur:.38, f:300, f2:1500, g:.14, a:.03 }); noise({ dur:.32, type:'highpass', f:3000, f2:7000, g:.07, a:.05 }); },
+      demolish: function(){ tone({ dur:.55, f:85, f2:32, g:.7 }); noise({ dur:.25, f:1200, f2:150, g:.6 });
+        for (var i = 0; i < 6; i++) noise({ at:.15 + Math.random()*.7, dur:.12, type:'bandpass', f:600 + Math.random()*1200, q:2, g:.22 }); },
+      select: function(){ tone({ dur:.04, f:950, g:.05 }); },
+      yourTurn: function(){ tone({ dur:.14, f:660, g:.14 }); tone({ at:.13, dur:.22, f:880, g:.14 }); },
+      enemyTurn: function(){ tone({ dur:.16, type:'triangle', f:330, g:.12 }); tone({ at:.15, dur:.26, type:'triangle', f:247, g:.12 }); },
+      victory: function(){ [523,659,784,1047].forEach(function(f,i){ tone({ at:i*.13, dur:i===3 ? .5 : .16, type:'triangle', f:f, g:.16 }); }); },
+      defeat: function(){ [392,330,262].forEach(function(f,i){ tone({ at:i*.22, dur:i===2 ? .7 : .24, type:'triangle', f:f, g:.15 }); }); }
+    };
+    function play(name){
+      if (!enabled || !ctx || ctx.state !== 'running' || !LIB[name]) return;
+      try { LIB[name](); } catch(e){}
+    }
+    function setEnabled(on){
+      enabled = !!on;
+      try { localStorage.setItem('squadpop-sound', enabled ? 'on' : 'off'); } catch(e){}
+      if (enabled){ unlock(); }
+    }
+    return { unlock:unlock, play:play, setEnabled:setEnabled, isOn:function(){ return enabled; } };
+  })();
+  ['pointerdown','touchend','keydown'].forEach(function(ev){ document.addEventListener(ev, function(){ if (Sound.isOn()) Sound.unlock(); }, true); });
+  var ATTACK_SOUND = { ninja:'slash', warrior:'mg', rogue:'sniper', sapper:'shotgun' };
+  function heard(u){ return u.team === 'friendly' || devMode || visibleToFriendly(u); }
+  var COLS = 6, ROWS = 10;   // board size: 6 wide, 10 tall (portrait, to suit phones)
   var FILES = "ABCDEFGH";
   var ICONS = {
     ninja: '<svg viewBox="0 0 24 24"><path d="M5.2 19.5L19.6 2.6" stroke="#1f232b" stroke-width="2.4" stroke-linecap="round"/><path d="M6.4 17.6L18.9 3.2" stroke="#8d96a3" stroke-width=".7" stroke-linecap="round"/><rect x="8.1" y="16" width="3.4" height="4.6" rx="1.5" fill="currentColor" stroke="#1b1f2a" stroke-width="1.1" stroke-linejoin="round"/><rect x="12.5" y="16" width="3.4" height="4.6" rx="1.5" fill="currentColor" stroke="#1b1f2a" stroke-width="1.1" stroke-linejoin="round"/><rect x="7.3" y="19.3" width="4.6" height="2.7" rx="1.2" fill="#2b303b" stroke="#1b1f2a" stroke-width="1.1" stroke-linejoin="round"/><rect x="12.1" y="19.3" width="4.6" height="2.7" rx="1.2" fill="#2b303b" stroke="#1b1f2a" stroke-width="1.1" stroke-linejoin="round"/><rect x="6" y="10" width="12" height="8.4" rx="3.8" fill="currentColor" stroke="#1b1f2a" stroke-width="1.1" stroke-linejoin="round"/><path d="M7 15.6h10v.4a2.6 2.6 0 01-2.6 2.2H9.6A2.6 2.6 0 017 16z" fill="#000" opacity=".16"/><path d="M6.3 13.4h11.4" stroke="#1b1f2a" stroke-width="1.7"/><rect x="11" y="12.6" width="2" height="1.7" rx=".4" fill="#c9a23a" stroke="#1b1f2a" stroke-width=".6"/><circle cx="12" cy="6.7" r="5.1" fill="currentColor" stroke="#1b1f2a" stroke-width="1.1" stroke-linejoin="round"/><rect x="7.4" y="5.9" width="9.2" height="2.9" rx="1.45" fill="#f3c7a0" stroke="#1b1f2a" stroke-width=".9"/><path d="M9.2 7.2l1.9.4M14.8 7.2l-1.9.4" stroke="#1b1f2a" stroke-width=".9" stroke-linecap="round"/><circle cx="10.3" cy="7.6" r=".7" fill="#1b1f2a"/><circle cx="13.7" cy="7.6" r=".7" fill="#1b1f2a"/><path d="M16.6 4.9l3.2-1.5M16.8 6l3.4.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M16.6 4.9l3.2-1.5M16.8 6l3.4.1" stroke="#1b1f2a" stroke-width=".5" stroke-linecap="round" opacity=".6"/><circle cx="7.2" cy="14.6" r="1.55" fill="#f3c7a0" stroke="#1b1f2a" stroke-width=".8"/><circle cx="16.8" cy="14.6" r="1.55" fill="#f3c7a0" stroke="#1b1f2a" stroke-width=".8"/></svg>',
@@ -824,7 +1039,7 @@
   };
 
   var THEMES = {
-    castle: { label:'Mansion',       wall:'#2b170b', wallBg:'#3f2412', door:'#8a4a22', doorDark:'#34180a' },
+    castle: { label:'Mansion',       wall:'#2b170b', wallBg:'#3f2412', door:'#ecd9ab', doorDark:'#2b170b' },
     mall:   { label:'Shopping Centre', wall:'#26303d', wallBg:'repeating-linear-gradient(135deg,#2d3847 0 4px,#212a36 4px 8px)', door:'#a9d8ea', doorDark:'#3d6a80' },
     forest: { label:'Forest',        wall:'#3d2716', wallBg:'repeating-linear-gradient(0deg,#4d331d 0 3px,#35220f 3px 6px)', door:'#c9955a', doorDark:'#6e4a22' }
   };
@@ -853,23 +1068,18 @@
   var DRONE_ICON = '<svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="#1d2a3a" stroke-width="2.2"/><circle cx="5" cy="5" r="3.4" fill="rgba(255,255,255,.55)" stroke="#1d2a3a" stroke-width="1.2"/><circle cx="19" cy="5" r="3.4" fill="rgba(255,255,255,.55)" stroke="#1d2a3a" stroke-width="1.2"/><circle cx="5" cy="19" r="3.4" fill="rgba(255,255,255,.55)" stroke="#1d2a3a" stroke-width="1.2"/><circle cx="19" cy="19" r="3.4" fill="rgba(255,255,255,.55)" stroke="#1d2a3a" stroke-width="1.2"/><rect x="8.5" y="8.5" width="7" height="7" rx="2" fill="currentColor" stroke="#1d2a3a" stroke-width="1"/><circle cx="12" cy="12" r="1.3" fill="#e8f6ff"/></svg>';
 
   var TYPES = {
-    ninja:   { label:"Ninja",   icon:"N", speed:4, range:1, dmg:4, hp:1, attacksPerTurn:1, ability:'shadowStep' },
+    ninja:   { label:"Ninja",   icon:"N", speed:3, range:1, dmg:4, hp:1, attacksPerTurn:1, ability:'shadowStep' },
     warrior: { label:"Soldier", icon:"S", speed:2, range:4, dmg:3, hp:5, attacksPerTurn:2, ability:'grenade' },
-    rogue:   { label:"Sniper",  icon:"R", speed:3, range:7, dmg:4, hp:2, attacksPerTurn:1, ability:'drone' },
+    rogue:   { label:"Sniper",  icon:"R", speed:2, range:7, dmg:4, hp:2, attacksPerTurn:1, ability:'drone' },
     sapper:  { label:"Sapper",  icon:"P", speed:2, range:2, dmg:3, hp:5, attacksPerTurn:1, ability:'demolish', spread:true }
   };
-  var FRIENDLY_ROSTER = [
-    { type:"ninja",   name:"Ninja-1",   col:1 },
-    { type:"warrior", name:"Soldier-1", col:3 },
-    { type:"rogue",   name:"Sniper-1",  col:5 },
-    { type:"sapper",  name:"Sapper-1",  col:7 }
-  ];
-  var HOSTILE_ROSTER = [
-    { type:"ninja",   name:"Ninja-2",   col:1 },
-    { type:"warrior", name:"Soldier-2", col:3 },
-    { type:"rogue",   name:"Sniper-2",  col:5 },
-    { type:"sapper",  name:"Sapper-2",  col:7 }
-  ];
+  // 3 units a side; the Sapper is a Developer mode extra (Dec 2026)
+  var includeSapper = false;
+  function rosterFor(n){
+    return includeSapper
+      ? [{ type:"ninja", name:"Ninja-"+n, col:0 }, { type:"warrior", name:"Soldier-"+n, col:2 }, { type:"rogue", name:"Sniper-"+n, col:3 }, { type:"sapper", name:"Sapper-"+n, col:5 }]
+      : [{ type:"ninja", name:"Ninja-"+n, col:1 }, { type:"warrior", name:"Soldier-"+n, col:3 }, { type:"rogue", name:"Sniper-"+n, col:5 }];
+  }
 
   var edges;      // {v:[row][col0..6], h:[row0..6][col]}
   var units, uid = 1;
@@ -891,56 +1101,55 @@
   var detailEl = document.getElementById('detailBody');
   var logEl = document.getElementById('log');
   var roundEl = document.getElementById('roundNum');
-  var turnTagEl = document.getElementById('turnTag');
   var overlayEl = document.getElementById('overlay');
 
   function rnd(n){ return Math.floor(Math.random()*n); }
-  function inBounds(c,r){ return c>=0 && c<GRID && r>=0 && r<GRID; }
+  function inBounds(c,r){ return c>=0 && c<COLS && r>=0 && r<ROWS; }
   function sign(n){ return n>0?1:(n<0?-1:0); }
   function coordLabel(c,r){ return FILES[c] + (r+1); }
 
   // ---------- edge model ----------
   function buildEmptyEdges(){
     var v=[], h=[];
-    for (var r=0;r<8;r++){ var row=[]; for (var c=0;c<7;c++) row.push('none'); v.push(row); }
-    for (var r2=0;r2<7;r2++){ var row2=[]; for (var c2=0;c2<8;c2++) row2.push('none'); h.push(row2); }
+    for (var r=0;r<ROWS;r++){ var row=[]; for (var c=0;c<COLS-1;c++) row.push('none'); v.push(row); }
+    for (var r2=0;r2<ROWS-1;r2++){ var row2=[]; for (var c2=0;c2<COLS;c2++) row2.push('none'); h.push(row2); }
     return {v:v, h:h};
   }
 
   function generateEdges(){
     for (var attempt=0; attempt<500; attempt++){
       var e = buildEmptyEdges();
-      var lineCount = (5 + rnd(3)) * 3;
+      var lineCount = Math.round((5 + rnd(3)) * 3 * COLS*ROWS/64);
       for (var i=0;i<lineCount;i++){
         var vertical = Math.random() < 0.5;
         var len = 2 + rnd(3);
         if (vertical){
-          var colB = rnd(7);
-          var startRow = rnd(8);
+          var colB = rnd(COLS-1);
+          var startRow = rnd(ROWS);
           var cells = [];
-          for (var s=0;s<len;s++){ var rr=startRow+s; if (rr>=8) break; cells.push(rr); }
+          for (var s=0;s<len;s++){ var rr=startRow+s; if (rr>=ROWS) break; cells.push(rr); }
           if (cells.length < 2) continue;
           cells.forEach(function(rr){ e.v[rr][colB] = 'wall'; });
           var doorIdx = cells[1 + rnd(cells.length-1)];
           e.v[doorIdx][colB] = 'door-closed';
         } else {
-          var rowB = rnd(7);
-          var startCol = rnd(8);
+          var rowB = rnd(ROWS-1);
+          var startCol = rnd(COLS);
           var cells2 = [];
-          for (var s2=0;s2<len;s2++){ var cc=startCol+s2; if (cc>=8) break; cells2.push(cc); }
+          for (var s2=0;s2<len;s2++){ var cc=startCol+s2; if (cc>=COLS) break; cells2.push(cc); }
           if (cells2.length < 2) continue;
           cells2.forEach(function(cc){ e.h[rowB][cc] = 'wall'; });
           var doorIdx2 = cells2[1 + rnd(cells2.length-1)];
           e.h[rowB][doorIdx2] = 'door-closed';
         }
       }
-      var extra = (1 + rnd(2)) * 3;
+      var extra = Math.round((1 + rnd(2)) * 3 * COLS*ROWS/64);
       for (var p=0;p<extra;p++){
         if (Math.random() < 0.5){
-          var rr2=rnd(8), cb2=rnd(7);
+          var rr2=rnd(ROWS), cb2=rnd(COLS-1);
           if (e.v[rr2][cb2] === 'none') e.v[rr2][cb2] = 'wall';
         } else {
-          var rb2=rnd(7), cc3=rnd(8);
+          var rb2=rnd(ROWS-1), cc3=rnd(COLS);
           if (e.h[rb2][cc3] === 'none') e.h[rb2][cc3] = 'wall';
         }
       }
@@ -950,7 +1159,7 @@
   }
 
   function edgesConnected(e){
-    // Every one of the 64 cells must be reachable from every other (doors count as
+    // Every one of the cells must be reachable from every other (doors count as
     // passable since they can always be opened) — otherwise walls could seal off a
     // pocket of the board with no door in it, an inaccessible area.
     function blockingV(row,col){ return e.v[row][col] === 'wall'; }
@@ -961,16 +1170,16 @@
     while (queue.length){
       var cur = queue.shift(); var c2=cur[0], r=cur[1];
       var moves = [];
-      if (c2<7 && !blockingV(r,c2)) moves.push([c2+1,r]);
+      if (c2<COLS-1 && !blockingV(r,c2)) moves.push([c2+1,r]);
       if (c2>0 && !blockingV(r,c2-1)) moves.push([c2-1,r]);
-      if (r<7 && !blockingH(r,c2)) moves.push([c2,r+1]);
+      if (r<ROWS-1 && !blockingH(r,c2)) moves.push([c2,r+1]);
       if (r>0 && !blockingH(r-1,c2)) moves.push([c2,r-1]);
       moves.forEach(function(m){
         var k2 = m[0]+','+m[1];
         if (!visited[k2]){ visited[k2]=true; count++; queue.push(m); }
       });
     }
-    return count === 64;
+    return count === COLS*ROWS;
   }
 
   function isBlockingState(s){ return s === 'wall' || s === 'door-closed'; }
@@ -1114,9 +1323,9 @@
       if (state === 'door-closed') res.push({edgeType:edgeType, r:r, c:c, tcol:tcol, trow:trow, action:'open'});
       else if (state === 'door-open' && includeOpenDoors) res.push({edgeType:edgeType, r:r, c:c, tcol:tcol, trow:trow, action:'close'});
     }
-    if (col<7) consider(edges.v[row][col], 'v', row, col, col+1, row);
+    if (col<COLS-1) consider(edges.v[row][col], 'v', row, col, col+1, row);
     if (col>0) consider(edges.v[row][col-1], 'v', row, col-1, col-1, row);
-    if (row<7) consider(edges.h[row][col], 'h', row, col, col, row+1);
+    if (row<ROWS-1) consider(edges.h[row][col], 'h', row, col, col, row+1);
     if (row>0) consider(edges.h[row-1][col], 'h', row-1, col, col, row-1);
     return res;
   }
@@ -1217,16 +1426,16 @@
   function shuffle(arr){ var a=arr.slice(); for (var i=a.length-1;i>0;i--){ var j=rnd(i+1), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
   function openNeighbours(c,r){ // orthogonal neighbours with no wall or door between
     var out=[];
-    if (c<7 && edges.v[r][c]==='none') out.push({col:c+1,row:r});
+    if (c<COLS-1 && edges.v[r][c]==='none') out.push({col:c+1,row:r});
     if (c>0 && edges.v[r][c-1]==='none') out.push({col:c-1,row:r});
-    if (r<7 && edges.h[r][c]==='none') out.push({col:c,row:r+1});
+    if (r<ROWS-1 && edges.h[r][c]==='none') out.push({col:c,row:r+1});
     if (r>0 && edges.h[r-1][c]==='none') out.push({col:c,row:r-1});
     return out;
   }
   // areas fully separated by walls/doors = rooms
   function computeRegions(){
     var seen={}, regions=[];
-    for (var r=0;r<8;r++) for (var c=0;c<8;c++){
+    for (var r=0;r<ROWS;r++) for (var c=0;c<COLS;c++){
       if (seen[c+','+r]) continue;
       var cells=[], q=[{col:c,row:r}]; seen[c+','+r]=true;
       while (q.length){
@@ -1266,11 +1475,12 @@
   }
   // a meandering stream crossing the board left to right through the middle rows
   function buildStream(decor){
-    var col=0, row=2+rnd(4), path=[{col:col,row:row}], lastVertical=false;
-    while (col<7){
+    var midLo = Math.floor(ROWS/2)-2, midHi = midLo+3;
+    var col=0, row=midLo+rnd(4), path=[{col:col,row:row}], lastVertical=false;
+    while (col<COLS-1){
       var goVert = !lastVertical && Math.random()<0.4;
       if (goVert){
-        var dir = (row<=2) ? 1 : (row>=5) ? -1 : (Math.random()<0.5?1:-1);
+        var dir = (row<=midLo) ? 1 : (row>=midHi) ? -1 : (Math.random()<0.5?1:-1);
         row += dir; lastVertical=true;
       } else { col++; lastVertical=false; }
       path.push({col:col,row:row});
@@ -1290,12 +1500,12 @@
   }
   function buildDecor(themeKey){
     var decor={ theme:themeKey, floor:[], prop:[], label:[], water:[], waterEdges:{} };
-    for (var r=0;r<8;r++){ decor.floor.push([]); decor.prop.push([]); decor.label.push([]); decor.water.push([]);
-      for (var c=0;c<8;c++){ decor.floor[r].push('stone'); decor.prop[r].push(null); decor.label[r].push(null); decor.water[r].push(null); } }
+    for (var r=0;r<ROWS;r++){ decor.floor.push([]); decor.prop.push([]); decor.label.push([]); decor.water.push([]);
+      for (var c=0;c<COLS;c++){ decor.floor[r].push('stone'); decor.prop[r].push(null); decor.label[r].push(null); decor.water[r].push(null); } }
 
     var regions=computeRegions();
     var big=regions[0];
-    var k = big.length>=36 ? 3 : big.length>=20 ? 2 : 1;
+    var k = big.length>=72 ? 4 : big.length>=54 ? 3 : big.length>=30 ? 2 : 1;
     var openZones=splitZone(big,k);
     var main=openZones[0];
     var sideZones=openZones.slice(1);          // other parts of the big open area
@@ -1306,7 +1516,7 @@
     function setFloor(zone, f){ zone.forEach(function(p){ decor.floor[p.row][p.col]=f; }); }
     function eligible(p, place){
       if (decor.water[p.row][p.col] || decor.prop[p.row][p.col]) return false;
-      if (place!=='full' && (p.row===0 || p.row===7)) return false; // keep spawn rows clear of standing props
+      if (place!=='full' && (p.row===0 || p.row===ROWS-1)) return false; // keep spawn rows clear of standing props
       return true;
     }
     function put(p, key){ decor.prop[p.row][p.col]={ key:key, side: Math.random()<0.5?'tl':'tr' }; }
@@ -1321,7 +1531,7 @@
       });
     }
     function placeOnce(zone, key){
-      var mid={col:3.5,row:3.5};
+      var mid={col:(COLS-1)/2,row:(ROWS-1)/2};
       var cands=zone.filter(function(p){ return eligible(p,'corner'); })
                     .sort(function(a,b){ return chebyshev(a,mid)-chebyshev(b,mid); });
       if (cands.length){ put(cands[rnd(Math.min(3,cands.length))], key); return true; }
@@ -1334,12 +1544,12 @@
 
     if (themeKey==='castle'){ // Mansion
       // Outside terrace: grown from a side edge of the big open area, capped at 12 squares
-      // (under 20% of the 64-square map). The rest of that area becomes the grand hall + gallery.
-      var outside=[], maxOut=Math.min(12, Math.floor(big.length*0.5));
+      // (under 20% of the map). The rest of that area becomes the grand hall + gallery.
+      var outside=[], maxOut=Math.min(Math.floor(COLS*ROWS*0.2), Math.floor(big.length*0.5));
       if (maxOut>=4){
         var inBig={}; big.forEach(function(p){ inBig[p.col+','+p.row]=true; });
-        var edgeSeeds=big.filter(function(p){ return (p.col===0||p.col===7) && p.row>=2 && p.row<=5; });
-        if (!edgeSeeds.length) edgeSeeds=big.filter(function(p){ return p.col===0||p.col===7||p.row===0||p.row===7; });
+        var edgeSeeds=big.filter(function(p){ return (p.col===0||p.col===COLS-1) && p.row>=3 && p.row<=ROWS-4; });
+        if (!edgeSeeds.length) edgeSeeds=big.filter(function(p){ return p.col===0||p.col===COLS-1||p.row===0||p.row===ROWS-1; });
         if (!edgeSeeds.length) edgeSeeds=big;
         var seed=edgeSeeds[rnd(edgeSeeds.length)], taken={}, q=[seed];
         taken[seed.col+','+seed.row]=true;
@@ -1352,7 +1562,7 @@
       }
       var outKeys={}; outside.forEach(function(p){ outKeys[p.col+','+p.row]=true; });
       var interior=big.filter(function(p){ return !outKeys[p.col+','+p.row]; });
-      var hallZones = interior.length ? splitZone(interior, interior.length>=20 ? 2 : 1) : [];
+      var hallZones = interior.length ? splitZone(interior, interior.length>=30 ? 2 : 1) : [];
 
       if (outside.length){
         setFloor(outside,'paving');
@@ -1455,10 +1665,10 @@
     rootStyle.setProperty('--door-dark', th.doorDark);
     decor = buildDecor(themeKey);
     boardEl.setAttribute('data-theme', themeKey);
-    document.getElementById('themeTag').textContent = 'MAP: ' + th.label.toUpperCase();
+    document.getElementById('themeTag').textContent = th.label;
     units = [];
-    FRIENDLY_ROSTER.forEach(function(spec){ units.push(makeUnit(spec, 'friendly', 0)); });
-    HOSTILE_ROSTER.forEach(function(spec){ units.push(makeUnit(spec, 'hostile', 7)); });
+    rosterFor(1).forEach(function(spec){ units.push(makeUnit(spec, 'friendly', 0)); });
+    rosterFor(2).forEach(function(spec){ units.push(makeUnit(spec, 'hostile', ROWS-1)); });
     round = 1;
     activeTeam = 'friendly';
     selectedId = null;
@@ -1466,27 +1676,71 @@
     log = [];
     beginTeamPhase('friendly');
     pushLog('New deployment. Round 1 is for moving into position: attacks and abilities unlock in round 2.', 'info');
+    clearToasts(); unread = 0; updateBadges(); seenHostiles = {};
     overlayEl.hidden = true;
     render();
+    sizeBoard();
     camFit(false);
-    scrollToPlayArea();
+    showToast('Round 1: move into position. Attacks unlock in round 2.', 'info');
   }
   // bring the action bar + board into view (the header sits above it)
-  function scrollToPlayArea(){
-    var bar = document.getElementById('actionBar');
-    var top = bar.getBoundingClientRect().top + window.pageYOffset - 8;
-    try { window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); } catch(e){ window.scrollTo(0, Math.max(0, top)); }
+  function scrollToPlayArea(){ window.scrollTo(0,0); }
+
+  // ---------- toasts + unread count (the log lives in the menu now) ----------
+  var toastsEl = document.getElementById('toasts');
+  var unread = 0, seenHostiles = {};
+  function showToast(msg, cls){
+    var t = document.createElement('div');
+    t.className = 'toast ' + (cls || 'info');
+    t.textContent = msg;
+    toastsEl.appendChild(t);
+    while (toastsEl.children.length > 2) toastsEl.removeChild(toastsEl.firstChild);
+    setTimeout(function(){ t.classList.add('out'); }, 4000);
+    setTimeout(function(){ if (t.parentNode) t.parentNode.removeChild(t); }, 4350);
+  }
+  function clearToasts(){ toastsEl.innerHTML = ''; }
+  function dismissToasts(){
+    Array.prototype.slice.call(toastsEl.children).forEach(function(t){
+      t.classList.add('out'); setTimeout(function(){ if (t.parentNode) t.parentNode.removeChild(t); }, 300);
+    });
+  }
+  // pop-ups only for things that matter: hits, kills, grenades, drones, sightings. Plain enemy moves are
+  // visible on the board (the acting unit is ringed) and stay in the log only.
+  function isNewsworthy(msg, cls){
+    if (cls === 'you') return /is down/.test(msg);
+    if (cls !== 'enemy' && cls !== 'hit') return false;
+    return !/ moves | advances to | closes in| opens the door| holds position/.test(msg);
+  }
+  function updateBadges(){
+    var b = document.getElementById('menuBadge'), lb = document.getElementById('logBadge');
+    b.hidden = lb.hidden = unread === 0;
+    b.textContent = lb.textContent = unread > 9 ? '9+' : String(unread);
+  }
+  // pop a toast the first time each enemy comes into view
+  function checkSpotted(){
+    if (devMode || gameOver) return;
+    units.forEach(function(u){
+      if (u.team !== 'hostile' || !u.alive) return;
+      var vis = visibleToFriendly(u);
+      if (vis && !seenHostiles[u.id]) pushLog('Enemy ' + u.typeLabel + ' spotted at ' + coordLabel(u.col,u.row) + '.', 'hit');
+      seenHostiles[u.id] = vis;
+    });
   }
 
   function pushLog(msg, cls){
     log.push({msg:msg, cls:cls||'info'});
     if (log.length > 200) log.shift();
     renderLog();
+    if (isNewsworthy(msg, cls)){
+      showToast(msg, cls);
+      if (!(menuOpen() && currentTab === 'log')){ unread++; updateBadges(); }
+    }
   }
 
   // ---------- actions ----------
   function moveUnitStep(u, c, r){
     u.col = c; u.row = r; u.speedRemaining--; u.justMoved = true;
+    if (heard(u)) Sound.play('step');
   }
   function doorKey(edgeType, r, c){ return edgeType + r + ',' + c; }
   function toggleDoorAction(u, d){
@@ -1500,6 +1754,7 @@
       else doorSwing[key] = (u.row === d.r) ? -75 : 75;                     // below pushes up, above pushes down
     }
     doorAnim = { key: key, action: d.action === 'close' ? 'close' : 'open' };
+    if (heard(u)) Sound.play(d.action === 'close' ? 'doorClose' : 'doorOpen');
   }
   // Shotgun spread: the target square plus the square either side of it, across the line of
   // fire. Pellets don't go through walls: a side square is only hit if the shooter can see it.
@@ -1518,6 +1773,10 @@
   function shotgunAction(attacker, target){
     spreadCells(attacker,target).forEach(function(p){ fx.push({col:p.col, row:p.row, type:'spray'}); });
     var victims = spreadVictims(attacker,target);
+    if (heard(attacker) || victims.some(function(v){ return v.team === 'friendly'; })){
+      Sound.play('shotgun');
+      if (victims.length) Sound.play(victims.some(function(v){ return v.hp <= attacker.dmg; }) ? 'down' : 'hit');
+    }
     attacker.attackCount++;
     attacker.justAttacked = true;
     var parts = victims.map(function(v){
@@ -1541,6 +1800,7 @@
     var downed = false;
     if (target.hp <= 0){ target.alive = false; downed = true; }
     else { target.justHit = true; }
+    if (heard(attacker) || target.team === 'friendly'){ Sound.play(ATTACK_SOUND[attacker.type] || 'mg'); Sound.play(downed ? 'down' : 'hit'); }
     var shotsNote = attacker.attacksPerTurn > 1 ? ' (' + attacker.attackCount + '/' + attacker.attacksPerTurn + ' shots used)' : '';
     pushLog(attacker.name + ' attacks ' + target.name + ' for ' + attacker.dmg + ' dmg.' + (downed ? ' ' + target.name + ' is down.' : ' (' + target.hp + '/' + target.maxHp + ' HP)') + shotsNote,
       attacker.team==='friendly' ? 'you' : 'enemy');
@@ -1556,15 +1816,15 @@
 
   function adjacentBarriers(u){ // wall/door edges touching this unit's square (for Demolish)
     var out=[], c=u.col, r=u.row;
-    if (c<7 && edges.v[r][c]!=='none')   out.push({edgeType:'v', r:r, c:c,   tcol:c+1, trow:r});
+    if (c<COLS-1 && edges.v[r][c]!=='none')   out.push({edgeType:'v', r:r, c:c,   tcol:c+1, trow:r});
     if (c>0 && edges.v[r][c-1]!=='none') out.push({edgeType:'v', r:r, c:c-1, tcol:c-1, trow:r});
-    if (r<7 && edges.h[r][c]!=='none')   out.push({edgeType:'h', r:r, c:c,   tcol:c,   trow:r+1});
+    if (r<ROWS-1 && edges.h[r][c]!=='none')   out.push({edgeType:'h', r:r, c:c,   tcol:c,   trow:r+1});
     if (r>0 && edges.h[r-1][c]!=='none') out.push({edgeType:'h', r:r-1, c:c, tcol:c,   trow:r-1});
     return out;
   }
   function cellsWithin(u, maxD, minD){
     var out=[];
-    for (var r=0;r<8;r++) for (var c=0;c<8;c++){
+    for (var r=0;r<ROWS;r++) for (var c=0;c<COLS;c++){
       var d = Math.max(Math.abs(c-u.col), Math.abs(r-u.row));
       if (d>=minD && d<=maxD) out.push({col:c,row:r});
     }
@@ -1581,7 +1841,9 @@
   function doShadowStep(u, p){
     fx.push({col:u.col, row:u.row, type:'smoke'});
     var from = coordLabel(u.col,u.row);
+    var wasHeard = heard(u);
     u.col = p.col; u.row = p.row; u.justTeleported = true;
+    if (wasHeard || heard(u)) Sound.play('teleport');
     markAbilityUsed(u);
     logFor(u, u.name + ' uses Shadow Step: ' + from + ' to ' + coordLabel(p.col,p.row) + '.');
   }
@@ -1590,6 +1852,7 @@
       if (inBounds(p.col+dc, p.row+dr)) fx.push({col:p.col+dc, row:p.row+dr, type:'blast'});
     }
     var victims = units.filter(function(v){ return v.alive && Math.abs(v.col-p.col)<=1 && Math.abs(v.row-p.row)<=1; });
+    Sound.play('grenade');                    // explosions are loud: always heard
     var parts = victims.map(function(v){
       var seen = v.team==='friendly' || devMode || visibleToFriendly(v);
       v.hp = Math.max(0, v.hp - 2);
@@ -1606,6 +1869,7 @@
   function doDrone(u, p){
     drones = drones.filter(function(d){ return d.owner !== u.id; });
     drones.push({ team:u.team, owner:u.id, col:p.col, row:p.row });
+    Sound.play('drone');
     markAbilityUsed(u);
     if (u.team==='friendly') pushLog(u.name + ' launches a scout drone over ' + coordLabel(p.col,p.row) + '.', 'you');
     else pushLog('An enemy scout drone is hovering over ' + coordLabel(p.col,p.row) + '.', 'enemy');
@@ -1614,6 +1878,7 @@
     if (e.edgeType==='v') edges.v[e.r][e.c]='none'; else edges.h[e.r][e.c]='none';
     var key = doorKey(e.edgeType, e.r, e.c);
     rubble[key] = true; edgeFx[key] = true;
+    if (heard(u)) Sound.play('demolish');
     markAbilityUsed(u);
     logFor(u, u.name + ' demolishes the wall by ' + coordLabel(e.tcol,e.trow) + '.');
   }
@@ -1692,6 +1957,7 @@
     return gameOver;
   }
   function showOverlay(friendlyWon){
+    Sound.play(friendlyWon ? 'victory' : 'defeat');
     document.getElementById('overlayTitle').textContent = friendlyWon ? 'VICTORY' : 'SQUAD LOST';
     document.getElementById('overlayTitle').className = friendlyWon ? 'win' : 'lose';
     document.getElementById('overlaySub').textContent = friendlyWon
@@ -1704,7 +1970,7 @@
   function selectUnit(u){
     if (animating) return;
     if (gameOver || u.team !== 'friendly' || u.acted) return;
-    if (selectedId !== u.id) targeting = null;
+    if (selectedId !== u.id){ targeting = null; Sound.play('select'); dismissToasts(); }
     selectedId = u.id;
     render();
     autoFocus(u);
@@ -1831,9 +2097,8 @@
     targeting = null;
     if (activeTeam === 'friendly'){
       activeTeam = 'hostile';
-      turnTagEl.textContent = 'RED SQUAD ACTING';
-      turnTagEl.className = 'turn-tag hostile';
       beginTeamPhase('hostile');
+      Sound.play('enemyTurn');
 
       render();
       var thisGame = units;
@@ -1842,22 +2107,35 @@
       round++;
       activeTeam = 'friendly';
       beginTeamPhase('friendly');
-      turnTagEl.textContent = 'BLUE SQUAD ACTIVE';
-      turnTagEl.className = 'turn-tag friendly';
+      Sound.play('yourTurn');
       render();
     }
   }
 
   // ---------- AI ----------
+  // Pacing: enemy units the player can see act slowly enough to follow; hidden ones act almost instantly.
+  var AI_PACE = 1.8, actingId = null;
+  function playerCanSee(u){ return u.team === 'friendly' || devMode || visibleToFriendly(u); }
+  function aiDelay(u, ms){ return playerCanSee(u) ? Math.round(ms * AI_PACE) : 40; }
   function runAITurn(){
     var hUnits = units.filter(function(u){ return u.team==='hostile' && u.alive; });
     var idx = 0, thisGame = units;
     function next(){
       if (gameOver || units !== thisGame) return;   // stop if the game was restarted/quit
-      if (idx >= hUnits.length){ setTimeout(function(){ if (units === thisGame) endTeamTurn(); }, 350); return; }
+      if (idx >= hUnits.length){ actingId = null; setTimeout(function(){ if (units === thisGame) endTeamTurn(); }, 500); return; }
       var u = hUnits[idx]; idx++;
       if (!u.alive){ next(); return; }
-      aiActUnit(u, function(){ render(); if (!gameOver) setTimeout(next, 300); });
+      var seen = playerCanSee(u);
+      actingId = u.id;
+      if (seen) render();                                   // ring the unit that's about to act
+      setTimeout(function(){
+        if (units !== thisGame) return;
+        aiActUnit(u, function(){
+          var stillSeen = playerCanSee(u);
+          actingId = null; render();
+          if (!gameOver) setTimeout(next, (seen || stillSeen) ? 900 : 60);
+        });
+      }, seen ? 600 : 0);
     }
     next();
   }
@@ -1906,7 +2184,7 @@
   }
   function unseenCells(team){
     var out=[];
-    for (var r=0;r<8;r++) for (var c=0;c<8;c++){
+    for (var r=0;r<ROWS;r++) for (var c=0;c<COLS;c++){
       var p={col:c,row:r};
       var seen = units.some(function(v){ return v.team===team && v.alive && (v.col===c && v.row===r || hasLoSGeneral(v,p)); }) || droneReveals(team,p);
       if (!seen) out.push(p);
@@ -1923,7 +2201,7 @@
     if (!enemies.length){
       var memSpots = Object.keys(lastSeen[u.team]).map(function(id){ return lastSeen[u.team][id]; });
       var unseen = unseenCells(u.team);
-      var edge = []; for (var c=0;c<8;c++) edge.push({col:c,row:advanceRow});
+      var edge = []; for (var c=0;c<COLS;c++) edge.push({col:c,row:advanceRow});
       goalField = { memory: memSpots.length ? bfsMulti(memSpots, null) : null,
                     unseen: unseen.length ? bfsMulti(unseen, null) : {}, edge: bfsMulti(edge, null) };
     }
@@ -1974,7 +2252,7 @@
       if (unitAt(n.col,n.row)){ finish(); return; }
       moveUnitStep(u,n.col,n.row); steps++;
       render();
-      setTimeout(function(){ step(i+1); }, 170);
+      setTimeout(function(){ step(i+1); }, aiDelay(u, 170));
     }
     function finish(){
       if (steps) aiLog(u, u.name + ' moves ' + from + ' to ' + coordLabel(u.col,u.row) + '.');
@@ -1985,7 +2263,7 @@
   // Sapper: knock through a wall when it saves a real detour (3+ squares) toward the goal
   function aiSmartDemolish(u, enemies, advanceRow){
     if (u.ability!=='demolish' || !abilityReady(u)) return false;
-    var goals = enemies.length ? enemies : (function(){ var e=[]; for (var c=0;c<8;c++) e.push({col:c,row:advanceRow}); return e; })();
+    var goals = enemies.length ? enemies : (function(){ var e=[]; for (var c=0;c<COLS;c++) e.push({col:c,row:advanceRow}); return e; })();
     var before = bfsMulti(goals, null)[u.col+','+u.row];
     var best=null, bestGain=0;
     adjacentBarriers(u).forEach(function(e){
@@ -2001,7 +2279,7 @@
     return false;
   }
   function smartActUnit(u, done){
-    var advanceRow = (u.team === 'hostile') ? 0 : 7;
+    var advanceRow = (u.team === 'hostile') ? 0 : ROWS-1;
     var guard = 0, didSomething = false;
     function loop(){
       guard++;
@@ -2013,7 +2291,7 @@
       if (aiTryAbility(u, enemies, canShootNow, advanceRow) || aiSmartDemolish(u, enemies, advanceRow)){
         didSomething = true;
         render(); if (checkGameOver()){ done(); return; }
-        setTimeout(loop, 650); return;
+        setTimeout(loop, aiDelay(u, 650)); return;
       }
       if (canStillAttack(u)){
         var targets = enemies.filter(function(e){ return canAttack(u,e); });
@@ -2022,13 +2300,13 @@
           didSomething = true;
           attackAction(u, targets.sort(function(a,b){ return a.hp-b.hp; })[0]);
           render(); if (checkGameOver()){ done(); return; }
-          setTimeout(loop, 500); return;
+          setTimeout(loop, aiDelay(u, 600)); return;
         }
       }
       if (!u.aiMoved && u.speedRemaining > 0){
         u.aiMoved = true;
         var dest = chooseDestination(u, enemies, advanceRow);
-        if (dest && (dest.col!==u.col || dest.row!==u.row)){ didSomething = true; aiWalk(u, dest, function(){ setTimeout(loop, 250); }); return; }
+        if (dest && (dest.col!==u.col || dest.row!==u.row)){ didSomething = true; aiWalk(u, dest, function(){ setTimeout(loop, aiDelay(u, 250)); }); return; }
       }
       if (!didSomething) aiLog(u, u.name + ' holds position.', 'info');
       u.acted = true; done();
@@ -2038,7 +2316,7 @@
 
   function aiActUnit(u, done){
     if (!useLegacyAI(u)){ smartActUnit(u, done); return; }
-    var advanceRow = (u.team === 'hostile') ? 0 : 7; // push toward the opponent's spawn edge when blind
+    var advanceRow = (u.team === 'hostile') ? 0 : ROWS-1; // push toward the opponent's spawn edge when blind
     var guard = 0;
     function loop(){
       guard++;
@@ -2127,15 +2405,38 @@
   };
   function pips(n, on){ var h='<span class="pips">'; for (var i=0;i<n;i++) h+='<span class="pip'+(i<on?' on':'')+'"></span>'; return h+'</span>'; }
 
+  function hpClass(pct){ return pct<=30 ? 'low' : pct<=60 ? 'mid' : ''; }
+  function squadRow(clickable){
+    var h = '<div class="up-squad">';
+    units.filter(function(u){ return u.team==='friendly'; }).forEach(function(u){
+      var pct = Math.max(0, u.hp/u.maxHp*100);
+      var state = !u.alive ? 'down' : (u.acted ? 'done' : 'ready');
+      var can = clickable && state === 'ready';
+      h += '<button class="sq-btn '+(can?'ready':state==='ready'?'':state)+'" data-uid="'+u.id+'" '+(can?'':'disabled')+' aria-label="'+u.name+'">'
+         + '<span class="ab-fig">'+ICONS[u.type]+'</span>'+u.typeLabel
+         + '<span class="sq-hp"><i class="'+hpClass(pct)+'" style="width:'+pct+'%"></i></span></button>';
+    });
+    return h + '</div>';
+  }
+  function wireSquadRow(bar){
+    bar.querySelectorAll('.sq-btn[data-uid]').forEach(function(b){
+      b.addEventListener('click', function(){ var u = getUnit(+b.getAttribute('data-uid')); if (u && u.alive && !u.acted) selectUnit(u); });
+    });
+  }
   function renderActionBar(){
     var bar = document.getElementById('actionBar');
     var u = getUnit(selectedId);
-    if (!gameOver && activeTeam === 'friendly' && allSquadDone()){
-      bar.innerHTML = '<div class="ab-done">All units have finished.</div><button class="end-round" id="btnEndRound">End Round</button>';
+    if (gameOver){ bar.innerHTML = '<div class="up-title">Match over</div>' + squadRow(false); return; }
+    if (activeTeam !== 'friendly'){ bar.innerHTML = '<div class="up-title hostile">Red Squad is moving…</div>' + squadRow(false); return; }
+    if (allSquadDone()){
+      bar.innerHTML = '<div class="up-title">All units have finished</div><button class="end-round" id="btnEndRound">End round</button>';
       document.getElementById('btnEndRound').addEventListener('click', forceEndSquad);
       return;
     }
-    if (gameOver || activeTeam !== 'friendly' || !u || u.acted){ bar.innerHTML = ''; return; }
+    if (!u || u.acted){
+      bar.innerHTML = '<div class="up-title">Tap a unit to give it orders</div>' + squadRow(true);
+      wireSquadRow(bar); return;
+    }
 
     var ab = ABILITIES[u.ability];
     var ready = abilityReady(u);
@@ -2144,28 +2445,30 @@
     var hasTarget = t.cells.length + t.edges.length > 0;
     var attacksLeft = u.attacksPerTurn - u.attackCount;
     var deploying = round === DEPLOY_ROUND;
+    var pct = Math.max(0, u.hp/u.maxHp*100);
 
-    var h = '';
-    h += '<div class="ab-unit"><span class="ab-fig">'+ICONS[u.type]+'</span><div><b>'+u.name+'</b><small>'+u.typeLabel+'</small></div></div>';
+    var h = '<div class="up-head"><span class="ab-fig">'+ICONS[u.type]+'</span>'
+          + '<div class="up-name"><b>'+u.name+'</b><small>Range '+u.range+' · '+u.dmg+' dmg</small></div>'
+          + '<div class="up-hp"><span class="bar"><i class="'+hpClass(pct)+'" style="width:'+pct+'%"></i></span>'+u.hp+'/'+u.maxHp+'</div>'
+          + '<button class="chip end done-btn" id="chipEnd" aria-label="End this unit’s turn">'+CHIP_ICONS.end+'Done'
+          + '<span class="tip"><b>End this unit’s turn</b><br>Locks it in, even with Speed or attacks left. To finish the whole squad at once, use End turn at the top.</span></button></div>';
 
+    h += '<div class="up-chips">';
     h += '<button class="chip speed'+(u.speedRemaining?'':' spent')+'" aria-label="Speed">'+CHIP_ICONS.speed+pips(u.speed,u.speedRemaining)
        + '<span class="count">'+u.speedRemaining+'<small>/'+u.speed+'</small></span>'
-       + '<span class="tip"><b>Speed: '+u.speedRemaining+' of '+u.speed+' left</b><br>Each square costs 1, in any of the 8 directions. Click any gold square to go there by the shortest route (hover to preview it). Doors on the way open automatically, for free.</span></button>';
-
+       + '<span class="tip"><b>Speed: '+u.speedRemaining+' of '+u.speed+' left</b><br>Each square costs 1, in any of the 8 directions. Tap any gold square to go there by the shortest route. Doors on the way open automatically, for free.</span></button>';
     h += '<button class="chip attack'+(attacksLeft && !deploying?'':' spent')+'" aria-label="Attacks">'+CHIP_ICONS.attack+pips(u.attacksPerTurn,attacksLeft)
        + '<span class="count">'+attacksLeft+'<small>/'+u.attacksPerTurn+'</small></span>'
-       + '<span class="tip"><b>Attacks: '+attacksLeft+' of '+u.attacksPerTurn+' left</b><br>'+(deploying?'<b>Round 1 is deployment: no attacks yet.</b><br>':'')+'Range '+u.range+', '+u.dmg+' damage. Targets must be in a straight or diagonal line with a clear view. Attacking doesn’t cost Speed.'+(u.spread?'<br><br><b>Shotgun spread:</b> also hits the square either side of the target (hover a target to see them), your own units included.':'')+'</span></button>';
-
+       + '<span class="tip"><b>Attacks: '+attacksLeft+' of '+u.attacksPerTurn+' left</b><br>'+(deploying?'<b>Round 1 is deployment: no attacks yet.</b><br>':'')+'Range '+u.range+', '+u.dmg+' damage. Targets must be in a straight or diagonal line with a clear view. Attacking doesn’t cost Speed.'+(u.spread?'<br><br><b>Shotgun spread:</b> also hits the square either side of the target, your own units included.':'')+'</span></button>';
     var abState = aiming ? 'Aiming' : ready ? (hasTarget ? 'Ready' : 'No target') : 'Round '+u.readyRound;
     var abTip = '<b>'+ab.name+'</b><br>'+ab.desc+'<br><br>'
-      + (aiming ? 'Click a purple target on the board, or click here / press Esc to cancel.'
-         : ready ? (hasTarget ? 'Ready. Click to aim.' : 'Ready, but there’s nothing to target from here.')
+      + (aiming ? 'Tap a purple target on the board, or tap here / press Esc to cancel.'
+         : ready ? (hasTarget ? 'Ready. Tap to aim.' : 'Ready, but there’s nothing to target from here.')
          : 'Recharging. Ready again in round '+u.readyRound+'.');
     h += '<button class="chip ability'+(aiming?' aiming':ready&&hasTarget?' ready':' cooling')+'" id="chipAbility" aria-label="'+ab.name+'">'
-       + CHIP_ICONS[u.ability]+'<span class="ab-state">'+abState+'</span><span class="tip">'+abTip+'</span></button>';
-
-    h += '<button class="chip end" id="chipEnd" aria-label="End unit turn">'+CHIP_ICONS.end
-       + '<span class="tip"><b>End this unit’s turn</b><br>Locks it in, even with Speed or attacks left. Use End Turn at the side to finish the whole squad.</span></button>';
+       + CHIP_ICONS[u.ability]+'<span class="ab-col"><span class="ab-name">'+ab.name+'</span><span class="ab-state">'+abState+'</span></span><span class="tip">'+abTip+'</span></button>';
+    h += '</div>';
+    h += '<div class="up-desc"><b>'+ab.name+':</b> '+ab.desc+' '+(aiming ? '<b>Tap a purple target, or tap the button again to cancel.</b>' : ready ? (hasTarget ? 'Ready now.' : 'Ready, but no target from here.') : 'Ready again in round '+u.readyRound+'.')+'</div>';
 
     bar.innerHTML = h;
     document.getElementById('chipAbility').addEventListener('click', function(){
@@ -2177,35 +2480,24 @@
   function renderTurnStatus(){
     var card = document.getElementById('turnCard');
     var stateEl = document.getElementById('turnState');
-    var subEl = document.getElementById('turnSub');
     var btn = document.getElementById('btnEndSquad');
     var banner = document.getElementById('oppBanner');
     if (gameOver){
-      card.className = 'card turn-card over';
-      stateEl.textContent = 'Match over';
-      subEl.textContent = 'Start a new deployment to play again.';
-      btn.disabled = true; btn.className = 'end-turn';
-      banner.hidden = true;
-      return;
+      card.className = 'tb-status over'; stateEl.textContent = 'Match over';
+      btn.disabled = true; btn.className = 'end-turn'; btn.textContent = 'End turn';
+      banner.hidden = true; return;
     }
     if (activeTeam === 'friendly'){
       var alive = units.filter(function(u){ return u.team==='friendly' && u.alive; });
       var left = alive.filter(function(u){ return !u.acted; }).length;
-      card.className = 'card turn-card friendly';
-      stateEl.textContent = 'Your turn';
-      subEl.textContent = left === alive.length ? 'All ' + left + ' units ready to act.'
-                        : left > 0 ? left + ' of ' + alive.length + ' units still to act.'
-                        : 'All units have acted. End the round when ready.';
+      card.className = 'tb-status friendly'; stateEl.textContent = 'Your turn';
       btn.disabled = false;
-      btn.textContent = left === 0 ? 'End Round' : 'End Turn';
+      btn.textContent = left === 0 ? 'End round' : 'End turn';
       btn.className = 'end-turn' + (left === 0 ? ' ready' : '');
       banner.hidden = true;
     } else {
-      card.className = 'card turn-card hostile';
-      stateEl.textContent = "Opponent's turn";
-      subEl.textContent = 'Red Squad is moving. Wait for your turn.';
-      btn.textContent = 'End Turn';
-      btn.disabled = true; btn.className = 'end-turn';
+      card.className = 'tb-status hostile'; stateEl.textContent = "Opponent's turn";
+      btn.textContent = 'End turn'; btn.disabled = true; btn.className = 'end-turn';
       banner.hidden = false;
     }
   }
@@ -2213,8 +2505,8 @@
   function render(){
     renderBoard();
     renderRoster();
-    renderDetail();
     renderTurnStatus();
+    checkSpotted();
     renderActionBar();
     roundEl.textContent = round;
   }
@@ -2297,10 +2589,10 @@
     var ui = computeUIState();
     boardEl.className = 'board' + (ui && ui.ability ? ' targeting' : '');
 
-    for (var dispR=0; dispR<8; dispR++){
-      var actualRow = 7 - dispR;
+    for (var dispR=0; dispR<ROWS; dispR++){
+      var actualRow = ROWS-1 - dispR;
       var rowTrack = 2*dispR;
-      for (var col=0; col<8; col++){
+      for (var col=0; col<COLS; col++){
         var colTrack = 2*col;
         // cell
         var cell = document.createElement('div');
@@ -2370,6 +2662,7 @@
           var ub = document.createElement('div');
           ub.className = 'unit ' + u.team;
           if (u.id === selectedId) ub.className += ' selected';
+          if (u.id === actingId) ub.className += ' acting';
           if (u.acted) ub.className += ' acted';
           if (u.justMoved){ ub.className += ' running'; u.justMoved = false; }
           if (u.justAttacked){ ub.className += ' attacking'; u.justAttacked = false; }
@@ -2405,7 +2698,7 @@
         boardEl.appendChild(cell);
 
         // vertical edge (between this col and col+1) at this row
-        if (col < 7){
+        if (col < COLS-1){
           var vs = edges.v[actualRow][col];
           var vd = document.createElement('div');
           vd.className = 'vedge' + (vs!=='none' ? ' '+vs : '');
@@ -2426,9 +2719,9 @@
         }
       }
       // horizontal edges between this displayed row and the next (lower actualRow)
-      if (dispR < 7){
+      if (dispR < ROWS-1){
         var lowerRow = actualRow - 1;
-        for (var col2=0; col2<8; col2++){
+        for (var col2=0; col2<COLS; col2++){
           var colTrack2 = 2*col2;
           var hs = edges.h[lowerRow][col2];
           var hd = document.createElement('div');
@@ -2449,7 +2742,7 @@
           boardEl.appendChild(hd);
 
           // corner joint (fills gaps where wall/door edges meet)
-          if (col2 < 7){
+          if (col2 < COLS-1){
             var vAbove = edges.v[actualRow][col2];
             var vBelow = edges.v[lowerRow][col2];
             var hLeft = edges.h[lowerRow][col2];
@@ -2524,7 +2817,7 @@
     build(rosterHEl, 'hostile');
   }
 
-  function renderDetail(){
+  function renderDetail(){ return; // the selected unit now lives in the bottom panel
     var u = getUnit(selectedId);
     if (!u){
       detailEl.innerHTML = '<p class="detail-empty">Select a Blue unit on the map. Click any gold-ringed square to move there by the shortest route (hover to preview), a green-ringed door to open it, a gold-ringed door to close it, or a red-ringed enemy to attack (free, some units get more than one shot). Opening or closing a door is free. Each unit also has a special ability, shown here once you select it.</p>';
@@ -2587,16 +2880,12 @@
   function isSmallScreen(){ return window.matchMedia('(max-width: 760px)').matches; }
   function clampZ(z){ return Math.max(MIN_Z, Math.min(MAX_Z, z)); }
   function applyCam(smooth){
-    var W = boardArea.clientWidth;
+    var W = boardArea.clientWidth, H = boardArea.clientHeight;
     cam.z = clampZ(cam.z);
-    var lo = W - W*cam.z;                      // keep the board filling the window, no empty margins
-    cam.x = Math.min(0, Math.max(lo, cam.x));
-    cam.y = Math.min(0, Math.max(lo, cam.y));
+    cam.x = Math.min(0, Math.max(W - W*cam.z, cam.x));   // keep the board filling the window, no empty margins
+    cam.y = Math.min(0, Math.max(H - H*cam.z, cam.y));
     cameraEl.classList.toggle('smooth', !!smooth);
     cameraEl.style.transform = 'translate(' + cam.x + 'px,' + cam.y + 'px) scale(' + cam.z + ')';
-    document.getElementById('zoomIn').disabled = cam.z >= MAX_Z - 0.001;
-    document.getElementById('zoomOut').disabled = cam.z <= MIN_Z + 0.001;
-    document.getElementById('zoomFit').disabled = cam.z <= MIN_Z + 0.001;
   }
   function zoomAt(newZ, cx, cy, smooth){
     var bx = (cx - cam.x) / cam.z, by = (cy - cam.y) / cam.z;
@@ -2608,18 +2897,41 @@
   function focusCell(col, row, z){
     var el = boardEl.querySelector('.cell[data-col="'+col+'"][data-row="'+row+'"]');
     if (!el) return;
-    var W = boardArea.clientWidth, cx = el.offsetLeft + el.offsetWidth/2, cy = el.offsetTop + el.offsetHeight/2;
+    var W = boardArea.clientWidth, H = boardArea.clientHeight, cx = el.offsetLeft + el.offsetWidth/2, cy = el.offsetTop + el.offsetHeight/2;
     cam.z = clampZ(z || cam.z);
-    cam.x = W/2 - cx*cam.z; cam.y = W/2 - cy*cam.z;
+    cam.x = W/2 - cx*cam.z; cam.y = H/2 - cy*cam.z;
     applyCam(true);
   }
   // on phones, zoom in on whichever unit is now active
   function autoFocus(u){ /* auto-zoom removed: camera only moves when the player zooms or drags */ }
 
-  document.getElementById('zoomIn').addEventListener('click', function(){ var W=boardArea.clientWidth; zoomAt(cam.z*1.4, W/2, W/2, true); });
-  document.getElementById('zoomOut').addEventListener('click', function(){ var W=boardArea.clientWidth; zoomAt(cam.z/1.4, W/2, W/2, true); });
-  document.getElementById('zoomFit').addEventListener('click', function(){ camFit(true); });
-  window.addEventListener('resize', function(){ applyCam(false); });
+  // the board is the biggest square that fits the space between the top bar and the unit panel
+  var stageEl = document.getElementById('stage');
+  var PANEL_MIN = 124, PANEL_GROW = 96, EDGE_PX = 13, LAB_PX = 16;
+  function sizeBoard(){
+    var gameEl = document.getElementById('game'), topEl = document.querySelector('.topbar'), panel = document.getElementById('actionBar');
+    var safe = document.getElementById('safeProbe').offsetHeight || 0;
+    var pad = 12;
+    var availW = stageEl.clientWidth - pad - LAB_PX;
+    var availH = gameEl.clientHeight - topEl.offsetHeight - safe - pad - LAB_PX;
+    // square cells, with the thin wall tracks between them at a fixed width
+    var cell = Math.max(18, Math.floor(Math.min((availW - (COLS-1)*EDGE_PX) / COLS, (availH - PANEL_MIN - (ROWS-1)*EDGE_PX) / ROWS)));
+    var W = cell*COLS + (COLS-1)*EDGE_PX, H = cell*ROWS + (ROWS-1)*EDGE_PX;
+    var spare = Math.max(0, availH - PANEL_MIN - H);
+    var grow = Math.min(spare, PANEL_GROW);
+    var panelH = PANEL_MIN + grow;
+    panel.style.height = (panelH + safe) + 'px';
+    panel.classList.toggle('tall', panelH >= 170);
+    stageEl.classList.toggle('roomy', spare - grow >= 56);   // room for pop-up messages below the board
+    W += LAB_PX; H += LAB_PX;                                   // room for the grid references
+    var oldW = boardArea.clientWidth || W, oldH = boardArea.clientHeight || H;
+    boardArea.style.width = W + 'px'; boardArea.style.height = H + 'px';
+    toastsEl.style.width = Math.max(200, W - 16) + 'px';      // pop-ups never wider than the board
+    if (oldW !== W){ cam.x *= W/oldW; cam.y *= H/oldH; }
+    applyCam(false);
+  }
+  window.addEventListener('resize', sizeBoard);
+  window.addEventListener('orientationchange', function(){ setTimeout(sizeBoard, 250); });
 
   // drag to pan, pinch to zoom; a drag never counts as a tap on a square
   var pts = {}, gesture = null, suppressUntil = 0, lastPointerType = 'mouse';
@@ -2645,7 +2957,6 @@
       if (!gesture.moved && Math.hypot(dx,dy) > 8) gesture.moved = true;
       if (!gesture.moved) return;
       if (cam.z > 1.001){ cam.x = gesture.x0 + dx; cam.y = gesture.y0 + dy; applyCam(false); }
-      else if (e.pointerType !== 'mouse') window.scrollBy(0, gesture.lastY - e.clientY); // fully zoomed out: let a swipe scroll the page
       gesture.lastY = e.clientY;
     } else {
       var ids = Object.keys(pts); if (ids.length < 2) return;
@@ -2701,7 +3012,7 @@
   };
   document.getElementById('rulesUnits').innerHTML =
     '<thead><tr><th>Unit</th>' + [['Speed','Spd'],['Range','Rng'],['Damage','Dmg'],['HP','HP'],['Shots','Shots']].map(function(h){ return '<th><span class="th-long">'+h[0]+'</span><span class="th-short">'+h[1]+'</span></th>'; }).join('') + '</tr></thead><tbody>' +
-    ['ninja','warrior','rogue','sapper'].map(function(k){
+    ['ninja','warrior','rogue'].map(function(k){
       var t = TYPES[k], i = UNIT_INFO[k];
       return '<tr><td class="ru-name">'+ICONS[k]+t.label+'</td><td>'+t.speed+'</td><td>'+t.range+'</td><td>'+t.dmg+'</td><td>'+t.hp+'</td><td>'+t.attacksPerTurn+'</td></tr>'
            + '<tr class="ru-desc"><td colspan="6">'+i.role+' <b>'+i.ability+':</b> '+i.abDesc+'</td></tr>';
@@ -2716,6 +3027,7 @@
     var pick = e.target.value;
     if (!pick) return;
     e.target.value = '';
+    closeMenu();
     newGame(pick === 'random' ? null : pick);
   });
   document.getElementById('btnEndSquad').addEventListener('click', forceEndSquad);
@@ -2727,15 +3039,27 @@
     document.getElementById('devModeToggle').checked = devMode;
     document.getElementById('startDevToggle').checked = devMode;
     document.getElementById('devThemeRow').hidden = !devMode;
+    document.getElementById('sapperRow').hidden = document.getElementById('startSapperRow').hidden = !devMode;
+    if (!devMode && includeSapper){ includeSapper = false; syncSapperToggles(); }
     if (units) render();
   }
   document.getElementById('devModeToggle').addEventListener('change', function(e){ setDevMode(e.target.checked); });
   document.getElementById('startDevToggle').addEventListener('change', function(e){ setDevMode(e.target.checked); });
+  function syncSoundToggles(){ document.getElementById('soundToggle').checked = document.getElementById('startSoundToggle').checked = Sound.isOn(); }
+  ['soundToggle','startSoundToggle'].forEach(function(id){
+    document.getElementById(id).addEventListener('change', function(e){ Sound.setEnabled(e.target.checked); syncSoundToggles(); if (e.target.checked) Sound.play('select'); });
+  });
+  syncSoundToggles();
+  function syncSapperToggles(){ document.getElementById('sapperToggle').checked = document.getElementById('startSapperToggle').checked = includeSapper; }
+  document.getElementById('startSapperToggle').addEventListener('change', function(e){ includeSapper = e.target.checked; syncSapperToggles(); });
+  document.getElementById('sapperToggle').addEventListener('change', function(e){
+    includeSapper = e.target.checked; syncSapperToggles(); closeMenu(); newGame(decor.theme);
+  });
 
   // ---------- start page ----------
   var startEl = document.getElementById('startOverlay');
   var chosenTheme = 'random';
-  document.getElementById('startFigs').innerHTML = ['ninja','warrior','rogue','sapper'].map(function(k){ return '<span>'+ICONS[k]+'</span>'; }).join('');
+  document.getElementById('startFigs').innerHTML = ['ninja','warrior','rogue'].map(function(k){ return '<span>'+ICONS[k]+'</span>'; }).join('');
   var themeOpts = Array.prototype.slice.call(startEl.querySelectorAll('.theme-opt'));
   themeOpts.forEach(function(b){
     b.addEventListener('click', function(){
@@ -2749,14 +3073,24 @@
     newGame(chosenTheme === 'random' ? null : chosenTheme);
   });
   document.getElementById('btnStartHelp').addEventListener('click', showRules);
-  // ---------- in-game menu (hamburger) ----------
+  // ---------- in-game menu (hamburger) -> slide-in sheet ----------
   var menuEl = document.getElementById('gameMenu');
+  var currentTab = 'log';
+  function menuOpen(){ return !menuEl.hidden; }
+  function showTab(name){
+    currentTab = name;
+    menuEl.querySelectorAll('.tab').forEach(function(t){ t.setAttribute('aria-selected', t.getAttribute('data-tab') === name ? 'true' : 'false'); });
+    menuEl.querySelectorAll('.pane').forEach(function(p){ p.hidden = p.getAttribute('data-pane') !== name; });
+    if (name === 'log'){ unread = 0; updateBadges(); }
+  }
   function openMenu(){
     document.getElementById('menuSub').textContent = 'Round ' + round + ' · ' + THEMES[decor.theme].label;
     menuEl.hidden = false;
+    showTab(unread > 0 ? 'log' : currentTab);
     try { document.getElementById('menuCancel').focus({ preventScroll:true }); } catch(e){}
   }
   function closeMenu(){ menuEl.hidden = true; }
+  menuEl.querySelectorAll('.tab').forEach(function(t){ t.addEventListener('click', function(){ showTab(t.getAttribute('data-tab')); }); });
   document.getElementById('btnBurger').addEventListener('click', openMenu);
   document.getElementById('menuCancel').addEventListener('click', closeMenu);
   document.getElementById('menuRestart').addEventListener('click', function(){ closeMenu(); newGame(decor.theme); });
@@ -2767,7 +3101,14 @@
 
   // on the portfolio site (GitHub Pages) show a link back to the projects home page
   if (/github\.io$/.test(location.hostname)) document.getElementById('homeLink').hidden = false;
-  function boot(){ newGame(); showStart(); window.scrollTo(0,0); }
+  (function buildLabels(){
+    var rk = '', fl = '';
+    for (var r = ROWS; r >= 1; r--){ rk += '<span>' + r + '</span>' + (r > 1 ? '<i></i>' : ''); }
+    for (var c = 0; c < COLS; c++){ fl += '<span>' + FILES[c] + '</span>' + (c < COLS-1 ? '<i></i>' : ''); }
+    document.getElementById('rankLabels').innerHTML = rk;
+    document.getElementById('fileLabels').innerHTML = fl;
+  })();
+  function boot(){ sizeBoard(); newGame(); showStart(); window.scrollTo(0,0); }
   try{
     if (window.claude && window.claude.hot){
       window.claude.hot.ready ? window.claude.hot.ready(boot) : boot();
