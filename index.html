@@ -548,10 +548,70 @@
   @keyframes koBurst{ 0%{ opacity:0; transform:scale(.3); } 30%{ opacity:1; } 100%{ opacity:0; transform:scale(1.6); } }
   @keyframes koStars{ 0%{ opacity:0; transform:translateY(8px); } 100%{ opacity:1; transform:none; } }
   @keyframes koBubble{ from{ transform:translateY(0); } to{ transform:translateY(-8px); } }
+  /* attack-specific card effects. Scene is ~300px wide; attacker sits left, victim centre-right; impact lands at ~0.5s */
+  .ko-scene.how-bullet .ko-killer, .ko-scene.how-laser .ko-killer, .ko-scene.how-arrow .ko-killer, .ko-scene.how-spike .ko-killer,
+  .ko-scene.how-zap .ko-killer, .ko-scene.how-cannon .ko-killer, .ko-scene.how-grenade .ko-killer, .ko-scene.how-volley .ko-killer{ left:-2%; animation:koRecoil .5s .2s ease-out; }
+  @keyframes koRecoil{ 0%{ transform:none; } 25%{ transform:translateX(-8px) rotate(-4deg); } 100%{ transform:none; } }
+  .ko-slash{ position:absolute; left:46%; top:16%; width:72px; height:72px; opacity:0; transform-origin:30% 80%; animation:koSlash .45s .3s ease-out forwards; filter:drop-shadow(0 0 4px #8fd8ff); }
+  .ko-slash.two{ animation-delay:.48s; transform:scaleX(-1); left:50%; }
+  .ko-slash.chop{ width:90px; height:90px; top:6%; left:44%; animation-name:koChop; }
+  .ko-slash svg, .ko-saw svg, .ko-proj svg{ width:100%; height:100%; display:block; }
+  @keyframes koSlash{ 0%{ opacity:0; transform:rotate(-70deg) scale(.6); } 30%{ opacity:1; } 100%{ opacity:0; transform:rotate(25deg) scale(1.1); } }
+  .ko-slash.two{ animation-name:koSlash2; }
+  @keyframes koSlash2{ 0%{ opacity:0; transform:scaleX(-1) rotate(-70deg) scale(.6); } 30%{ opacity:1; } 100%{ opacity:0; transform:scaleX(-1) rotate(25deg) scale(1.1); } }
+  @keyframes koChop{ 0%{ opacity:0; transform:rotate(-110deg) scale(.7); } 35%{ opacity:1; } 100%{ opacity:0; transform:rotate(10deg) scale(1.15); } }
+  .ko-saw{ position:absolute; left:47%; top:30%; width:46px; height:46px; opacity:0; animation:koSaw .9s .25s linear forwards; }
+  @keyframes koSaw{ 0%{ opacity:0; transform:translateX(-30px) rotate(0); } 15%{ opacity:1; } 80%{ opacity:1; } 100%{ opacity:0; transform:translateX(6px) rotate(1080deg); } }
+  .ko-sparks{ position:absolute; left:52%; top:22%; color:#ffd23f; font-size:15px; opacity:0; animation:koStars .5s .45s ease-out forwards; }
+  .ko-fangs{ position:absolute; left:48%; top:24%; font-size:26px; color:#fff; letter-spacing:-4px; text-shadow:0 0 2px #000, 0 0 2px #000; opacity:0; animation:koFangs .5s .3s ease-in forwards; }
+  @keyframes koFangs{ 0%{ opacity:0; transform:translateY(-18px) scaleY(1.4); } 60%{ opacity:1; transform:translateY(4px); } 100%{ opacity:0; transform:translateY(8px); } }
+  .ko-dust{ position:absolute; left:2%; bottom:6px; font-size:28px; opacity:0; animation:koStars .6s .1s ease-out forwards; }
+  .ko-proj{ position:absolute; top:44%; left:30%; opacity:0; animation:koFly .32s .22s linear forwards; }
+  .ko-proj.bullet{ width:16px; height:4px; border-radius:2px; background:linear-gradient(90deg, transparent, #ffd84d 40%, #fff6c2); box-shadow:0 0 6px #ffcf3a; }
+  .ko-proj.bullet.b2{ top:50%; animation-delay:.34s; }
+  .ko-proj.laser{ width:34px; height:4px; border-radius:3px; background:#6ef0ff; box-shadow:0 0 8px #6ef0ff, 0 0 2px #fff; }
+  .ko-proj.laser.zap{ background:#b6ffcf; box-shadow:0 0 8px #6dff9a; }
+  .ko-proj.arrow{ width:44px; height:11px; }
+  .ko-proj.spike{ width:40px; height:10px; }
+  @keyframes koFly{ 0%{ opacity:1; transform:translateX(0); } 90%{ opacity:1; } 100%{ opacity:0; transform:translateX(58px); } }
+  .ko-muzzle{ position:absolute; top:40%; left:29%; width:16px; height:16px; border-radius:50%; opacity:0;
+    background:radial-gradient(circle, #fff 0 25%, #ffd23f 45%, rgba(255,140,0,0) 70%); animation:koFlash .18s .2s ease-out forwards; }
+  .ko-muzzle.laser{ background:radial-gradient(circle, #fff 0 25%, #6ef0ff 50%, rgba(0,200,255,0) 70%); }
+  @keyframes koFlash{ 0%{ opacity:1; transform:scale(.4); } 100%{ opacity:0; transform:scale(1.8); } }
+  /* Killbot cannon: barrel slides out of its chest, fires, the shell flies and explodes */
+  .ko-barrel{ position:absolute; left:26%; bottom:52px; width:38px; height:13px; border-radius:3px 6px 6px 3px; background:linear-gradient(#cfd6df, #7d8899);
+    border:1.5px solid #1b1f2a; transform-origin:0 50%; transform:scaleX(0); animation:koBarrel 1.3s ease-out forwards; }
+  @keyframes koBarrel{ 0%{ transform:scaleX(0); } 22%{ transform:scaleX(1); } 30%{ transform:scaleX(.8) translateX(-4px); } 40%,85%{ transform:scaleX(1); } 100%{ transform:scaleX(0); } }
+  .ko-muzzle.cannon{ left:38%; top:auto; bottom:44px; width:30px; height:30px; animation-delay:.32s; }
+  .ko-ball{ position:absolute; left:39%; bottom:54px; width:11px; height:11px; border-radius:50%; background:radial-gradient(circle at 35% 35%, #8a93a3, #1b1f2a); opacity:0;
+    animation:koBall .22s .32s linear forwards; }
+  @keyframes koBall{ 0%{ opacity:1; transform:translateX(0); } 95%{ opacity:1; transform:translateX(44px); } 100%{ opacity:0; transform:translateX(46px); } }
+  .ko-boom{ position:absolute; left:50%; top:22%; width:96px; height:96px; margin-left:-20px; opacity:0; animation:koBoom .7s .52s ease-out forwards; }
+  .ko-boom svg{ width:100%; height:100%; }
+  @keyframes koBoom{ 0%{ opacity:0; transform:scale(.2); } 25%{ opacity:1; } 100%{ opacity:0; transform:scale(1.7) rotate(25deg); } }
+  .ko-smoke{ position:absolute; left:24%; bottom:52px; font-size:20px; opacity:0; animation:koStars .8s .34s ease-out forwards; }
+  .ko-scene.how-cannon .ko-burst, .ko-scene.how-grenade .ko-burst{ display:none; }
+  .ko-scene.how-cannon .ko-victim, .ko-scene.how-grenade .ko-victim{ animation-name:koFlung; }
+  @keyframes koFlung{ 0%,32%{ transform:none; } 40%{ transform:translate(10px,-24px) rotate(30deg); filter:brightness(2.2); } 100%{ transform:translate(4px,-40px) rotate(84deg); opacity:.6; filter:grayscale(.7); } }
+  .ko-nade{ position:absolute; left:28%; bottom:60px; width:12px; height:12px; border-radius:50%; background:#3f6b2a; border:1.5px solid #1b1f2a; opacity:0; animation:koNade .4s .12s ease-in forwards; }
+  @keyframes koNade{ 0%{ opacity:1; transform:translate(0,0); } 50%{ transform:translate(30px,-40px); } 100%{ opacity:1; transform:translate(62px,0); } }
+  .ko-rain{ position:absolute; left:46%; top:-10%; font-size:24px; color:#e8e1c9; letter-spacing:4px; opacity:0; text-shadow:0 0 2px #000; animation:koRain .45s .1s ease-in forwards; transform:rotate(30deg); }
+  @keyframes koRain{ 0%{ opacity:1; transform:translateY(-10px) rotate(30deg); } 100%{ opacity:1; transform:translateY(46px) rotate(30deg); } }
+  /* Schmorg eating: lunges in, chomps three times, the victim shrinks into its mouth, then a burp */
+  .ko-scene.how-eat .ko-killer{ animation:koEatLunge 1.9s ease-in-out forwards; z-index:2; }
+  @keyframes koEatLunge{ 0%{ transform:none; } 18%{ transform:translateX(52px) scale(1.18); } 26%{ transform:translateX(52px) scale(1.25,1.05); } 32%{ transform:translateX(52px) scale(1.12,1.24); }
+    40%{ transform:translateX(52px) scale(1.25,1.05); } 46%{ transform:translateX(52px) scale(1.12,1.24); } 54%{ transform:translateX(52px) scale(1.25,1.05); } 62%{ transform:translateX(48px) scale(1.18); }
+    80%{ transform:translateX(40px) scale(1.24,1.2); } 100%{ transform:translateX(36px) scale(1.2); } }
+  .ko-scene.how-eat .ko-victim{ animation:koGulp 1s .2s ease-in forwards; z-index:1; }
+  @keyframes koGulp{ 0%{ transform:none; } 30%{ transform:translateX(-26px) rotate(-20deg) scale(.8); } 100%{ transform:translateX(-62px) translateY(-24px) rotate(-240deg) scale(0); opacity:0; } }
+  .ko-chomp{ position:absolute; left:44%; top:6%; font:900 22px var(--font-display); color:#ffd23f; -webkit-text-stroke:1px #5a0f2e; opacity:0; animation:koWord .9s .35s ease-out forwards; }
+  .ko-burp{ position:absolute; left:20%; top:4%; font:800 16px var(--font-display); color:#f6b6dc; opacity:0; animation:koWord .7s 1.45s ease-out forwards; }
+  .ko-crumbs{ position:absolute; left:46%; top:42%; font-size:22px; color:#f3c7a0; opacity:0; animation:koStars .5s .7s ease-out forwards; }
+  @keyframes koWord{ 0%{ opacity:0; transform:scale(.4) rotate(-12deg); } 30%{ opacity:1; transform:scale(1.15) rotate(6deg); } 70%{ opacity:1; transform:scale(1); } 100%{ opacity:0; transform:scale(1) translateY(-8px); } }
   .ko-title{ margin:12px 0 2px; font:700 18px/1.25 var(--font-display); letter-spacing:.02em; color:var(--text); }
   .ko-title .ff-tag{ color:#ff9a3c; }
   .ko-sub{ font:500 11px var(--font-mono); color:var(--text-faint); }
-  @media (prefers-reduced-motion: reduce){ .ko-killer, .ko-victim, .ko-burst, .ko-stars, .ko-poison, .ko-card{ animation:none !important; } .ko-victim{ transform:rotate(88deg); opacity:.55; } .ko-burst{ opacity:1; } .ko-stars{ opacity:1; } }
+  @media (prefers-reduced-motion: reduce){ .ko-killer, .ko-victim, .ko-burst, .ko-stars, .ko-poison, .ko-card, .ko-scene *{ animation:none !important; } .ko-victim{ transform:rotate(88deg); opacity:.55; } .ko-burst{ opacity:1; } .ko-stars{ opacity:1; } }
   .overlay-card{
     background:var(--panel); border:1px solid var(--grid-line); border-radius:8px;
     padding:32px 28px; text-align:center; max-width:360px;
@@ -1975,7 +2035,11 @@
       if (v.team==='friendly') pushLog(msg, 'hit'); else aiLog(v, msg, 'you');
     }, 0);
   }
+  var lastHow = 'hit';
+  var HOW_BY_TYPE = { ninja:'slash', squire:'slash', knight:'slash', schmorg:'chop', killbot:'saw', slither:'bite', cleric:'zap',
+    warrior:'bullet', rogue:'bullet', sapper:'bullet', cyborg:'laser', trooper:'laser', archer:'arrow', webster:'spike' };
   function attackAction(attacker, target){
+    lastHow = HOW_BY_TYPE[attacker.type] || 'hit';
     if (attacker.spread){ shotgunAction(attacker, target); return; }
     if (attacker.poisonBite){ biteAction(attacker, target); return; }
     var dealt = hurt(target, attacker.dmg);
@@ -2082,6 +2146,7 @@
   }
   function knock(v, extra){ if (v.hp <= 0){ v.alive = false; return ' ' + v.name + ' is down.'; } v.justHit = true; return extra || ''; }
   function doShieldBash(u, p){
+    lastHow = 'bash';
     var v = unitAt(p.col, p.row); if (!v) return;
     var dc = sign(v.col-u.col), dr = sign(v.row-u.row), nc = v.col+dc, nr = v.row+dr;
     var dealt = hurt(v, 1), note;
@@ -2095,6 +2160,7 @@
     if (u.team==='friendly' || v.team==='friendly') pushLog(msg, u.team==='friendly' ? 'you' : 'enemy'); else aiLog(u, msg);
   }
   function doCharge(u, p){
+    lastHow = 'charge';
     var t = chargeTargets(u).filter(function(x){ return x.target.col===p.col && x.target.row===p.row; })[0];
     if (!t) return;
     var from = coordLabel(u.col,u.row), v = t.target;
@@ -2110,6 +2176,7 @@
     if (u.team==='friendly' || v.team==='friendly') pushLog(msg, u.team==='friendly' ? 'you' : 'enemy'); else aiLog(u, msg);
   }
   function doVolley(u, p){
+    lastHow = 'volley';
     for (var dr=-1; dr<=1; dr++) for (var dc=-1; dc<=1; dc++){
       if (inBounds(p.col+dc, p.row+dr)) fx.push({col:p.col+dc, row:p.row+dr, type:'spray'});
     }
@@ -2146,6 +2213,7 @@
     logFor(u, u.name + ' teleports from ' + from + ' to right behind ' + e.name + ' at ' + coordLabel(b.col,b.row) + '.');
   }
   function doCannon(u, p){
+    lastHow = 'cannon';
     for (var dr=-1; dr<=1; dr++) for (var dc=-1; dc<=1; dc++){
       if (inBounds(p.col+dc, p.row+dr)) fx.push({col:p.col+dc, row:p.row+dr, type:'blast'});
     }
@@ -2181,6 +2249,7 @@
     else if (devMode || visibleToFriendly(u) || spottedBy(u,'friendly')) pushLog('An enemy ' + u.typeLabel + ' vanishes into thin air!', 'enemy');
   }
   function doEat(u, p){
+    lastHow = 'eat';
     var v = unitAt(p.col, p.row); if (!v || v.hp > 4) return;
     var gain = Math.min(v.hp, u.maxHp - u.hp);
     u.hp += gain; v.hp = 0; v.alive = false; v.eatenBy = u; u.justAttacked = true;
@@ -2208,6 +2277,7 @@
     logFor(u, u.name + ' uses Shadow Step: ' + from + ' to ' + coordLabel(p.col,p.row) + '.');
   }
   function doGrenade(u, p){
+    lastHow = 'grenade';
     for (var dr=-1; dr<=1; dr++) for (var dc=-1; dc<=1; dc++){
       if (inBounds(p.col+dc, p.row+dr)) fx.push({col:p.col+dc, row:p.row+dr, type:'blast'});
     }
@@ -2965,8 +3035,29 @@
   // ---------- knockout cards ----------
   var KO_VERB = { ninja:'slices down', warrior:'guns down', rogue:'snipes', sapper:'blasts', squire:'cuts down', knight:'strikes down',
     archer:'shoots down', cleric:'zaps', cyborg:'lasers', killbot:'saws through', trooper:'blasts', slither:'bites', schmorg:'chops down', webster:'spikes' };
+  var HOW_VERB = { cannon:'blasts', grenade:'blows up', volley:'rains arrows on', charge:'charges down', bash:'bashes' };
+  var HOW_TAIL = { cannon:' with its cannon', grenade:' with a grenade' };
   var KO_MS = 2300, koQueue = [], koShowing = false, koUntil = 0;
   var KO_BURST = '<svg viewBox="0 0 24 24"><path d="M12 1l2.4 6.2L21 5l-3.6 5.6L23 13l-6.2 1.4L18 21l-5.2-4.2L9 23l-.6-6.6L2 18l4-5.4L1 9l6.4-.8L6 2z" fill="#ffd23f" stroke="#ff7a1a" stroke-width="1"/></svg>';
+  // per-attack effects drawn between the attacker and the victim
+  var SLASH = '<svg viewBox="0 0 60 60"><path d="M6 50Q22 8 56 6Q30 18 14 52z" fill="#fff" opacity=".95"/><path d="M14 54Q30 22 58 16" stroke="#bfe9ff" stroke-width="2" fill="none" opacity=".8"/></svg>';
+  var KO_FX = {
+    slash:  '<span class="ko-slash">' + SLASH + '</span><span class="ko-slash two">' + SLASH + '</span>',
+    chop:   '<span class="ko-slash chop">' + SLASH + '</span>',
+    saw:    '<span class="ko-saw"><svg viewBox="0 0 24 24"><polygon points="12,1 14,6 19,3 17,8 23,10 18,13 22,18 16,17 15,23 12,18 9,23 8,17 2,18 6,13 1,10 7,8 5,3 10,6" fill="#dfe4ea" stroke="#1b1f2a" stroke-width=".8"/><circle cx="12" cy="12" r="3" fill="#7d8899" stroke="#1b1f2a" stroke-width=".6"/></svg></span><span class="ko-sparks">✶ ✷ ✶</span>',
+    bite:   '<span class="ko-fangs">▼▼</span>',
+    bash:   '<span class="ko-slash chop">' + SLASH + '</span>',
+    charge: '<span class="ko-dust">💨</span><span class="ko-slash">' + SLASH + '</span>',
+    bullet: '<span class="ko-proj bullet"></span><span class="ko-proj bullet b2"></span><span class="ko-muzzle"></span>',
+    laser:  '<span class="ko-proj laser"></span><span class="ko-muzzle laser"></span>',
+    arrow:  '<span class="ko-proj arrow"><svg viewBox="0 0 40 10"><path d="M2 5h30" stroke="#8a5a35" stroke-width="2"/><path d="M30 1l9 4-9 4z" fill="#cfd6df" stroke="#1b1f2a" stroke-width=".7"/><path d="M2 5l-1-3h5l2 3-2 3H1z" fill="#e8e1c9"/></svg></span>',
+    spike:  '<span class="ko-proj spike"><svg viewBox="0 0 40 10"><path d="M1 3h24l14 2-14 2H1z" fill="#9a7bd8" stroke="#1b1f2a" stroke-width=".8"/></svg></span>',
+    zap:    '<span class="ko-proj laser zap"></span>',
+    cannon: '<span class="ko-barrel"></span><span class="ko-muzzle cannon"></span><span class="ko-ball"></span><span class="ko-boom">' + KO_BURST + '</span><span class="ko-smoke">💨</span>',
+    grenade:'<span class="ko-nade"></span><span class="ko-boom">' + KO_BURST + '</span>',
+    volley: '<span class="ko-rain">➘ ➘ ➘</span>',
+    eat:    '<span class="ko-chomp">CHOMP!</span><span class="ko-burp">Burp!</span><span class="ko-crumbs">· ∙ ·</span>'
+  };
   function aiLater(fn, ms){ setTimeout(fn, Math.max(ms, koUntil - Date.now())); }    // enemy turns wait for the card
   function collectKnockouts(){
     var fresh = units.filter(function(u){ return !u.alive && !u.koSeen; });
@@ -2979,7 +3070,7 @@
     victims.forEach(function(v){
       var killer = v.killedBy === 'poison' ? null : (v.eatenBy || actor);
       var key = v.killedBy === 'poison' ? 'poison' + v.id : (killer ? killer.id : 'x');
-      (groups[key] = groups[key] || { killer:killer, poison: v.killedBy === 'poison', victims:[] }).victims.push(v);
+      (groups[key] = groups[key] || { killer:killer, poison: v.killedBy === 'poison', how: v.eatenBy ? 'eat' : lastHow, victims:[] }).victims.push(v);
     });
     Object.keys(groups).forEach(function(k){
       var g = groups[k];
@@ -2997,13 +3088,15 @@
     var list = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length-1] : names[0];
     var ff = g.killer && g.victims.some(function(v){ return v.team === g.killer.team; });
     var eaten = vs[0].eatenBy;
+    var how = g.poison ? 'poison' : (g.how || 'hit');
     var title = g.poison ? 'Poison finishes off ' + list
       : !g.killer ? list + (names.length > 1 ? ' are' : ' is') + ' down'
-      : g.killer.name + ' ' + (eaten ? 'eats' : (KO_VERB[g.killer.type] || 'takes down')) + ' ' + list;
-    var h = '<div class="ko-card' + (ff ? ' ff' : '') + '"><div class="ko-scene">';
+      : g.killer.name + ' ' + (eaten ? 'eats' : (HOW_VERB[how] || KO_VERB[g.killer.type] || 'takes down')) + ' ' + list + (HOW_TAIL[how] || '');
+    var h = '<div class="ko-card' + (ff ? ' ff' : '') + '"><div class="ko-scene how-' + how + '">';
     if (g.poison) h += '<span class="ko-poison" aria-hidden="true">🧪</span>';
     else if (g.killer) h += '<span class="ko-fig ko-killer ' + g.killer.team + '">' + iconFor(g.killer) + '</span>';
-    h += '<span class="ko-burst">' + KO_BURST + '</span>';
+    h += KO_FX[how] || '';
+    if (how !== 'eat') h += '<span class="ko-burst">' + KO_BURST + '</span>';
     vs.forEach(function(v, i){
       h += '<span class="ko-fig ko-victim ' + v.team + (vs.length > 1 ? ' two' + (i ? ' b' : '') : '') + (eaten ? ' eaten' : '') + '">' + iconFor(v) + '</span>';
     });
