@@ -31,7 +31,7 @@
     --text-faint:#586377;
     --good:#5fd08a;
     --warn:#e7c168;
-    --danger:#ff5c4d;
+    --danger:#ff5c4d; --move:#4FA3FF; --dash:#FFD23F;
     --font-display:'Rajdhani',sans-serif;
     --font-body:'Inter',sans-serif;
     --font-mono:'JetBrains Mono',monospace;
@@ -264,15 +264,21 @@
     display:flex; align-items:center; justify-content:center;
   }
   .cell.alt{ background:var(--cell-alt); }
-  .cell.reachable{ box-shadow:inset 0 0 0 2px var(--accent); cursor:pointer; }
-  .cell.reachable::before{ content:""; position:absolute; inset:0; background:rgba(231,193,104,.12); pointer-events:none; }
-  .cell.reachable:hover::before{ background:rgba(231,193,104,.24); }
-  .cell.reachable.dash{ box-shadow:inset 0 0 0 2px #ff8a3c; }
-  .cell.reachable.dash::before{ background:repeating-linear-gradient(135deg, rgba(255,138,60,.16) 0 5px, rgba(255,138,60,.05) 5px 10px); }
-  .cell.reachable.dash:hover::before{ background:rgba(255,138,60,.28); }
+  /* selected unit: blue = move (can still attack), yellow stripes = dash (no attack), red = enemy you can hit */
+  .cell.reachable{ box-shadow:inset 0 0 0 2px var(--move); cursor:pointer; }
+  .cell.reachable::before{ content:""; position:absolute; inset:0; background:rgba(79,163,255,.16); pointer-events:none; }
+  .cell.reachable:hover::before{ background:rgba(79,163,255,.32); }
+  .cell.reachable.dash{ box-shadow:inset 0 0 0 2px var(--dash); }
+  .cell.reachable.dash::before{ background:repeating-linear-gradient(135deg, rgba(255,210,63,.22) 0 5px, rgba(255,210,63,.05) 5px 10px); }
+  .cell.reachable.dash:hover::before{ background:rgba(255,210,63,.34); }
+  .cell.target-cell{ box-shadow:inset 0 0 0 3px var(--danger); cursor:crosshair; }
+  .cell.target-cell::before{ content:""; position:absolute; inset:0; background:rgba(255,70,70,.22); pointer-events:none; animation:targetPulse 1.1s ease-in-out infinite alternate; }
+  @keyframes targetPulse{ from{ background:rgba(255,70,70,.14); } to{ background:rgba(255,70,70,.34); } }
+  .unit .target-mark{ position:absolute; right:-10%; top:-10%; width:42%; height:42%; z-index:4; pointer-events:none; filter:drop-shadow(0 0 2px #000); }
+  @media (prefers-reduced-motion: reduce){ .cell.target-cell::before{ animation:none; } }
   .cell.path-step::after{
     content:""; position:absolute; left:50%; top:50%; width:20%; height:20%; transform:translate(-50%,-50%);
-    border-radius:50%; background:var(--accent); box-shadow:0 0 0 2px rgba(20,16,6,.45); z-index:3; pointer-events:none;
+    border-radius:50%; background:var(--move); box-shadow:0 0 0 2px rgba(6,12,24,.45); z-index:3; pointer-events:none;
   }
   .cell.path-end::after{
     content:attr(data-cost); position:absolute; left:50%; top:50%; width:44%; height:44%; transform:translate(-50%,-50%);
@@ -409,6 +415,8 @@
   .unit.clickable{ cursor:pointer; }
   .unit.clickable:hover{ transform:scale(1.1); }
   .unit.attack-target{ filter:drop-shadow(0 0 6px var(--danger)); cursor:crosshair; }
+  .unit.attack-target::before{ content:""; position:absolute; inset:-8%; border-radius:50%; border:2.5px solid var(--danger); box-shadow:0 0 8px var(--danger); animation:ringPulse 1s ease-in-out infinite alternate; pointer-events:none; }
+  @keyframes ringPulse{ from{ transform:scale(.94); opacity:.75; } to{ transform:scale(1.04); opacity:1; } }
   @keyframes runBob{
     0%{ transform:translateY(0) rotate(0deg); }
     20%{ transform:translateY(-14%) rotate(-9deg); }
@@ -931,8 +939,10 @@
           <span><i style="background:var(--wall)"></i> Wall: blocks movement and sight</span>
           <span><i style="background:var(--door-dark);border:1px solid var(--door)"></i> Door (free to open or close)</span>
           <span><i style="background:transparent;border:2px solid var(--good)"></i> Door you can open</span>
-          <span><i style="background:transparent;border:2px solid var(--accent)"></i> Square you can move to / door you can close</span>
-          <span><i style="background:transparent;border:2px solid var(--danger)"></i> Enemy in attack range</span>
+          <span><i style="background:rgba(79,163,255,.2);border:2px solid var(--move)"></i> Square you can move to (and still attack)</span>
+          <span><i style="background:repeating-linear-gradient(135deg, rgba(255,210,63,.35) 0 3px, transparent 3px 6px);border:2px solid var(--dash)"></i> Dash square (no attack after)</span>
+          <span><i style="background:rgba(255,70,70,.3);border:2px solid var(--danger)"></i> Enemy you can hit</span>
+          <span><i style="background:transparent;border:2px solid var(--accent)"></i> Door you can close</span>
           <span><i style="background:transparent;border:2px solid #b98cff"></i> Ability target</span>
           <span><i style="background:var(--friendly)"></i> Blue Squad (you)</span>
           <span><i style="background:var(--hostile)"></i> Red Squad (computer)</span>
@@ -971,10 +981,10 @@
     <h4>Your turn</h4>
     <ul>
       <li><b>Tap a blue unit</b> to select it. The panel at the bottom shows its Speed, attacks and ability.</li>
-      <li><b>Move:</b> tap any gold square. Units walk up, down, left and right (not diagonally), opening doors on the way.</li>
-      <li><b>Dash:</b> orange squares let a unit go half its Speed further (rounded up), but then it can't attack that turn. Teleports and the Jet Pack don't count as dashing, and Blitz's Sprint lets it dash and still attack.</li>
+      <li><b>Move:</b> tap any blue square. Units walk up, down, left and right (not diagonally), opening doors on the way.</li>
+      <li><b>Dash:</b> yellow striped squares let a unit go half its Speed further (rounded up), but then it can't attack that turn. Teleports and the Jet Pack don't count as dashing, and Blitz's Sprint lets it dash and still attack.</li>
       <li><b>Who goes first</b> is decided by a coin flip at the start of each game.</li>
-      <li><b>Attack:</b> tap an enemy with a red glow. A unit can hit any enemy it can see itself, in any direction, within range (the Archer can also hit what its teammates see, over walls). You can't target an invisible enemy.</li>
+      <li><b>Attack:</b> an enemy you can hit gets a red square, a pulsing red ring and a crosshair. Tap it to attack. No red means that unit can't hit it right now. A unit can hit any enemy it can see itself, in any direction, within range (the Archer can also hit what its teammates see, over walls). You can't target an invisible enemy.</li>
       <li><b>Ability:</b> tap the purple chip, then a purple target. After use it recharges for 2 turns.</li>
       <li>Tap <b>Done</b> to end that unit's turn. When all units are done, press <b>End turn</b> and Red takes its turn.</li>
     </ul>
@@ -1263,7 +1273,7 @@
     web:        { name:'Web',         desc:'Shoot a sticky web at an enemy you can see, up to 4 squares away. It can’t move on its next turn, but can still attack.' },
     powerUp:    { name:'Power-Up',    desc:'Transform for 2 turns: +1 Speed, +1 Range and +1 Damage. Takes 4 turns to recharge.' },
     flurry:     { name:'Flurry',      desc:'4 quick punches of 1 damage each on an enemy next to you. Armour can only cut each punch to 1.' },
-    sprint:     { name:'Sprint',      desc:'Dash this turn and still attack: the orange dash squares turn gold.' },
+    sprint:     { name:'Sprint',      desc:'Dash this turn and still attack: the yellow dash squares turn blue.' },
     heal:       { name:'Heal',        desc:'Restore 3 HP to yourself or a unit next to you.' }
   };
   var DRONE_ICON = '<svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="#1d2a3a" stroke-width="2.2"/><circle cx="5" cy="5" r="3.4" fill="rgba(255,255,255,.55)" stroke="#1d2a3a" stroke-width="1.2"/><circle cx="19" cy="5" r="3.4" fill="rgba(255,255,255,.55)" stroke="#1d2a3a" stroke-width="1.2"/><circle cx="5" cy="19" r="3.4" fill="rgba(255,255,255,.55)" stroke="#1d2a3a" stroke-width="1.2"/><circle cx="19" cy="19" r="3.4" fill="rgba(255,255,255,.55)" stroke="#1d2a3a" stroke-width="1.2"/><rect x="8.5" y="8.5" width="7" height="7" rx="2" fill="currentColor" stroke="#1d2a3a" stroke-width="1"/><circle cx="12" cy="12" r="1.3" fill="#e8f6ff"/></svg>';
@@ -3082,7 +3092,7 @@
     var dashLeft = canDash(u) ? u.dashRemaining : 0;
     h += '<button class="chip speed'+(moveBudget(u)?'':' spent')+'" aria-label="Speed">'+CHIP_ICONS.speed+pips(u.speed,u.speedRemaining)
        + '<span class="count">'+u.speedRemaining+'<small>/'+u.speed+(dashLeft ? ' +'+dashLeft : '')+'</small></span>'
-       + '<span class="tip"><b>Speed: '+u.speedRemaining+' of '+u.speed+' left'+(dashLeft ? ' (+'+dashLeft+' dash)' : '')+'</b><br>Each square costs 1: up, down, left or right. <b>Gold</b> squares keep your attack. <b>Orange</b> squares are a dash: half your Speed again (rounded up), but you can’t attack (or use an attacking ability) for the rest of the turn. Doors on the way open automatically, for free.</span></button>';
+       + '<span class="tip"><b>Speed: '+u.speedRemaining+' of '+u.speed+' left'+(dashLeft ? ' (+'+dashLeft+' dash)' : '')+'</b><br>Each square costs 1: up, down, left or right. <b>Blue</b> squares keep your attack. <b>Yellow striped</b> squares are a dash: half your Speed again (rounded up), but you can’t attack (or use an attacking ability) for the rest of the turn. Doors on the way open automatically, for free.</span></button>';
     h += '<button class="chip attack'+(attacksLeft && !deploying?'':' spent')+'" aria-label="Attacks">'+CHIP_ICONS.attack+pips(u.attacksPerTurn,attacksLeft)
        + '<span class="count">'+attacksLeft+'<small>/'+u.attacksPerTurn+'</small></span>'
        + '<span class="tip"><b>Attacks: '+attacksLeft+' of '+u.attacksPerTurn+' left</b><br>'+(deploying?'<b>Round 1 is deployment: no attacks yet.</b><br>':'')+'Range '+u.range+', '+u.dmg+' damage. You can hit any enemy this unit can see itself, within range. Attacking doesn’t cost Speed'+(u.dashed ? '. <b>You dashed this turn, so no attacks.</b>' : '.')+''+(u.spread?'<br><br><b>Shotgun spread:</b> also hits the square either side of the target, your own units included.':'')+'</span></button>';
@@ -3405,6 +3415,8 @@
           }
           if (ui && ui.targets.indexOf(u.id) >= 0){
             ub.className += ' attack-target';
+            cell.className += ' target-cell';
+            ub.insertAdjacentHTML('beforeend', '<svg class="target-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff"/><circle cx="12" cy="12" r="7" fill="none" stroke="#e33" stroke-width="2.2"/><path d="M12 1.5v6M12 16.5v6M1.5 12h6M16.5 12h6" stroke="#e33" stroke-width="2.2"/><circle cx="12" cy="12" r="1.8" fill="#e33"/></svg>');
             ub.addEventListener('click', (function(uu, spread){ return function(e){
               e.stopPropagation();
               if (spread && !touchConfirm('a'+uu.id, function(){ previewSpread(uu,true); })) return;
